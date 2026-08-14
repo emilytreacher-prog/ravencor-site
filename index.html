@@ -1,0 +1,802 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ravencor - agentic AI for advanced engineering</title>
+<meta name="description" content="Ravencor builds agentic AI for advanced-manufacturing and engineering businesses. Three tools: MAMA, Electroformit and Prospexx.">
+<meta name="theme-color" content="#161128">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ------------------------------------------------------------------
+   Ravencor — Product page
+   Brand: Deep Plum anchor / Porcelain canvas / Lemon Lime accent, Lora.
+   Deliberately single-theme: this is a dark-led brand surface, so every
+   colour is painted explicitly rather than inherited from the host.
+------------------------------------------------------------------- */
+
+:root{
+  /* Palette ------------------------------------------------------- */
+  --plum:        #161128;   /* anchor */
+  --plum-deep:   #0E0A1B;   /* scrim / shadow, one step below anchor */
+  --plum-hair:   #241C3F;   /* hairline between panels */
+  --lime:        #CFEF1C;   /* accent — dark backgrounds only */
+  --porcelain:   #F7F3EC;   /* canvas */
+  --muted:       #ADA6C0;   /* plum-biased grey for supporting copy */
+
+  /* Type ---------------------------------------------------------- */
+  --serif: "Lora", Georgia, "Times New Roman", serif;
+  --sans:  "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  /* Rhythm -------------------------------------------------------- */
+  --gutter:   clamp(18px, 1.6vw, 34px);
+  --nav-h:    clamp(58px, 4.1vw, 88px);
+  --card-pad: clamp(13px, 1.15vw, 24px);
+}
+
+*, *::before, *::after{ box-sizing: border-box; }
+
+html, body{ height: 100%; }
+
+body{
+  margin: 0;
+  background: var(--plum);
+  color: var(--porcelain);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+a{ color: inherit; text-decoration: none; }
+
+:focus-visible{
+  outline: 2px solid var(--lime);
+  outline-offset: 3px;
+}
+
+/* ---------------------------------------------------- shell ------ */
+
+.stage{
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(150px, 10%) 1fr;
+  background: var(--plum);
+}
+
+/* ---------------------------------------------------- rail ------- */
+
+.rail{
+  background: var(--lime);
+  color: var(--plum);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(16px, 1.25vw, 27px) clamp(8px, 0.68vw, 15px) clamp(34px, 3.1vw, 66px);
+}
+
+.rail-logo{
+  display: block;
+  width: 100%;
+  max-width: 260px;
+  height: auto;
+}
+
+.rail-nav{
+  display: flex;
+  flex-direction: column;
+  gap: clamp(6px, 0.5vw, 11px);
+}
+
+.rail-list{
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(4px, 0.28vw, 6px);
+}
+
+.rail-list a{
+  display: inline-block;
+  font-size: clamp(12px, 0.85vw, 18px);
+  font-weight: 600;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+  line-height: 1.35;
+  transition: opacity .18s ease;
+}
+
+.rail-list a:hover{ opacity: .58; }
+
+/* the rail's lower half carries the page's only call to action */
+.rail-foot{
+  display: flex;
+  flex-direction: column;
+  padding-inline: clamp(4px, 0.42vw, 9px);
+}
+
+.rail-rule{
+  display: block;
+  height: 2px;
+  background: var(--plum);
+  opacity: .38;
+  margin-bottom: clamp(12px, 1vw, 22px);
+}
+
+.rail-cue{
+  margin: 0 0 clamp(12px, 1.05vw, 23px);
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(15px, 1.1vw, 23px);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--plum);
+}
+
+.rail-mail{
+  font-size: clamp(10px, 0.7vw, 14px) !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  overflow-wrap: anywhere;
+}
+
+
+
+/* ---------------------------------------------------- main ------- */
+
+.main{
+  display: grid;
+  grid-template-rows: var(--nav-h) 1fr;
+  min-width: 0;
+}
+
+/* ---------------------------------------------------- topbar ----- */
+
+.topbar{
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2.6vw, 56px);
+  padding: 0 var(--gutter);
+  color: var(--lime);
+}
+
+.topbar nav{
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2.6vw, 56px);
+}
+
+.topbar nav.is-right{ margin-left: auto; }
+
+.bar-strap{
+  margin: 0;
+  font-size: clamp(10px, 0.82vw, 17px);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.bar-link{
+  margin-left: auto;
+  font-size: clamp(11px, 0.82vw, 17px);
+  font-weight: 600;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: opacity .18s ease;
+}
+
+.bar-link:hover{ opacity: .62; }
+
+.rail-mail-wrap{ margin: 0; }
+
+/* ---------------------------------------------------- hero ------- */
+
+.hero{
+  display: grid;
+  grid-template-columns: 37.5% 62.5%;
+  min-height: 0;
+  min-width: 0;
+}
+
+.hero-copy{
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(15px, 1.25vw, 27px);
+  padding: clamp(28px, 2.6vw, 56px) clamp(18px, 1.2vw, 26px)
+           clamp(28px, 2.6vw, 56px) var(--gutter);
+  min-width: 0;
+}
+
+.hero-motif{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero-copy > *:not(.hero-motif){ position: relative; z-index: 1; }
+
+.hero-rule{
+  display: block;
+  width: clamp(44px, 3.4vw, 72px);
+  height: 3px;
+  background: var(--lime);
+}
+
+.hero-title{
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(30px, 3.15vw, 68px);
+  line-height: 1.11;
+  letter-spacing: -0.022em;
+  color: var(--porcelain);
+}
+
+.proof{
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(6px, 0.5vw, 11px);
+}
+
+.proof li{
+  position: relative;
+  padding-left: 1.55em;
+  font-size: clamp(11px, 0.76vw, 15px);
+  font-weight: 600;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+  line-height: 1.35;
+  color: var(--porcelain);
+}
+
+.proof li::before{
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.5em;
+  width: 0.85em;
+  height: 2px;
+  background: var(--lime);
+}
+
+.card-role{
+  display: block;
+  margin-bottom: 0.55em;
+  font-size: 0.86em;
+  font-weight: 700;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+  opacity: .95;
+}
+
+.hero-lede{
+  margin: 0;
+  max-width: 28em;
+  font-size: clamp(13px, 0.83vw, 17px);
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+/* ---------------------------------------------------- cards ------ */
+
+.cards{
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: stretch;
+  gap: 3px;
+  padding-left: 3px;
+  min-width: 0;
+}
+
+/* --- resting panel ------------------------------------------------
+   One panel is live on load; from then on the live state follows the
+   pointer. Three selector groups do it: resting look, live look
+   (default-live OR hovered), and a step-back rule that demotes the
+   default-live panel once the pointer is on a different one.
+------------------------------------------------------------------- */
+
+.card{
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  /* size the product name off the panel, not the viewport, so the longest
+     name ("Electroformit") can never overrun its own column */
+  container-type: inline-size;
+  overflow: hidden;
+  background: var(--porcelain);
+  color: var(--plum);
+  margin-top: clamp(3px, 0.3vw, 6px);
+  margin-bottom: clamp(3px, 0.3vw, 6px);
+  transition: margin .32s cubic-bezier(.2,.7,.3,1),
+              background-color .32s ease,
+              color .32s ease;
+}
+
+/* the generated architectural plate, revealed with the live state */
+.card-plate{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0;
+  transition: opacity .4s ease;
+}
+
+/* scrim so the title and link hold against the plate */
+.card::after{
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .4s ease;
+  background: linear-gradient(to top,
+              rgba(14,10,27,.72) 0%,
+              rgba(14,10,27,.30) 34%,
+              rgba(14,10,27,0)  62%);
+}
+
+/* the name sits centred in the panel, where the plate stays quiet */
+.card-body{
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  padding: var(--card-pad);
+  pointer-events: none;
+}
+
+/* description and link row live in the dark band at the foot */
+.card-foot{
+  position: absolute;
+  z-index: 3;
+  left: var(--card-pad);
+  right: var(--card-pad);
+  bottom: clamp(22px, 2.05vw, 44px);
+}
+
+.card-name{
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(20px, 2.3vw, 46px);
+  font-size: clamp(20px, 12.4cqw, 48px);
+  line-height: 1.06;
+  letter-spacing: -0.012em;
+  overflow-wrap: normal;
+  hyphens: none;
+  text-align: center;
+  transform: translateY(0);
+  transition: transform .42s cubic-bezier(.2,.7,.3,1), text-shadow .3s ease;
+}
+
+/* 0fr -> 1fr animates the height without needing a magic max-height */
+.card-desc{
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  margin-bottom: 0;
+  transition: grid-template-rows .42s cubic-bezier(.2,.7,.3,1),
+              opacity .3s ease,
+              margin-bottom .42s cubic-bezier(.2,.7,.3,1);
+}
+
+.card-desc p{
+  overflow: hidden;
+  margin: 0;
+  max-width: 34ch;
+  font-size: clamp(12px, 0.8vw, 16px);
+  line-height: 1.55;
+  color: inherit;
+  opacity: .86;
+}
+
+/* --- live panel: the one live on load, or whichever is hovered ---- */
+
+.card.is-live,
+.cards .card:hover,
+.cards .card:focus-within{
+  margin-top: calc(-1 * clamp(3px, 0.3vw, 6px));
+  margin-bottom: 0;
+  background: var(--plum-deep);
+  color: #fff;
+}
+
+.card.is-live .card-plate,
+.cards .card:hover .card-plate,
+.cards .card:focus-within .card-plate{ opacity: 1; }
+
+.card.is-live::after,
+.cards .card:hover::after,
+.cards .card:focus-within::after{ opacity: 1; }
+
+.card.is-live .card-desc,
+.cards .card:hover .card-desc,
+.cards .card:focus-within .card-desc{
+  grid-template-rows: 1fr;
+  opacity: 1;
+  margin-bottom: 0;
+}
+
+/* the name lifts a little to make room, and picks up a soft ground */
+.card.is-live .card-name,
+.cards .card:hover .card-name,
+.cards .card:focus-within .card-name{
+  transform: translateY(-8%);
+  text-shadow: 0 2px 28px rgba(14,10,27,.85);
+}
+
+/* --- pointer is on another panel: the default-live one steps back -- */
+
+.cards:hover .card.is-live:not(:hover):not(:focus-within){
+  margin-top: clamp(3px, 0.3vw, 6px);
+  margin-bottom: clamp(3px, 0.3vw, 6px);
+  background: var(--porcelain);
+  color: var(--plum);
+}
+
+.cards:hover .card.is-live:not(:hover):not(:focus-within) .card-plate,
+.cards:hover .card.is-live:not(:hover):not(:focus-within)::after{ opacity: 0; }
+
+.cards:hover .card.is-live:not(:hover):not(:focus-within) .card-desc{
+  grid-template-rows: 0fr;
+  opacity: 0;
+  margin-bottom: 0;
+}
+
+.cards:hover .card.is-live:not(:hover):not(:focus-within) .card-name{
+  transform: translateY(0);
+  text-shadow: none;
+}
+
+/* ---------------------------------------------------- narrow ----- */
+
+@media (max-width: 1024px){
+  .stage{ grid-template-columns: 1fr; }
+
+  .rail{
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+    padding: 14px 20px;
+  }
+
+  .rail-logo{ width: 168px; }
+
+  .rail-nav{ flex-direction: row; gap: 26px; }
+
+  .rail-foot{
+    flex-direction: row;
+    align-items: center;
+    gap: 18px;
+    padding-inline: 0;
+  }
+
+  .rail-rule{ display: none; }
+  .rail-cue{ margin: 0; font-size: 16px; white-space: nowrap; }
+  .rail-list{ flex-direction: row; gap: 18px; }
+
+  .topbar{ flex-wrap: wrap; padding: 12px var(--gutter); }
+  .main{ grid-template-rows: auto 1fr; }
+
+  .hero{ grid-template-columns: 1fr; }
+
+  .hero-title{ font-size: clamp(30px, 6.2vw, 54px); }
+  .hero-motif{ display: none; }
+  .hero-rule{ width: 40px; height: 2px; }
+  .hero-title br{ display: none; }
+  .hero-lede{ font-size: 15px; }
+  .bar-strap, .bar-link, .rail-list a{ font-size: 12px; }
+
+  .cards{ overflow-x: auto; padding: 0 0 0 3px; }
+
+  /* no hover on touch: the panels sit flush and the live one keeps its
+     plate, so the same specificity is used to cancel the desktop rules */
+  .cards .card,
+  .cards .card.is-live,
+  .cards .card:hover,
+  .cards .card:focus-within,
+  .cards:hover .card.is-live:not(:hover):not(:focus-within){
+    flex: 0 0 clamp(190px, 44vw, 260px);
+    min-height: clamp(340px, 62vw, 460px);
+    margin: 0;
+  }
+
+  .card-name{ font-size: clamp(20px, 5.2vw, 30px); }
+  .card-desc p{ font-size: 13px; }
+  .proof li{ font-size: 11px; }
+
+  /* there is no hover to reveal them here, so every description is open */
+  .cards .card .card-desc,
+  .cards .card.is-live .card-desc,
+  .cards:hover .card.is-live:not(:hover):not(:focus-within) .card-desc{
+    grid-template-rows: 1fr;
+    opacity: 1;
+    margin-bottom: 0;
+  }
+
+  .cards .card .card-name,
+  .cards .card.is-live .card-name{ transform: none; }
+
+  /* the name shares the panel with open copy, so it sits above it */
+  .card-body{ align-items: center; padding-bottom: 46%; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{ transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="stage">
+
+  <!-- lime rail: identity + secondary navigation -->
+  <aside class="rail">
+    <a href="#" aria-label="Ravencor home">
+      <img class="rail-logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgMTcyNyAzMjYiIHdpZHRoPSIxNzI3IiBoZWlnaHQ9IjMyNiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJSYXZlbmNvciI+DQogIDx0aXRsZT5SYXZlbmNvcjwvdGl0bGU+DQogIDxkZWZzPg0KICAgIDwhLS0gU2hhcGUgbWFzayB0YWtlbiBmcm9tIHRoZSBzdXBwbGllZCBtYXN0ZXIgYXJ0d29yazogbHVtaW5hbmNlIGJlY29tZXMgYWxwaGEsDQogICAgICAgICBzbyB0aGUgbG9nbyBjYW4gYmUgZmlsbGVkIHdpdGggYW55IHNpbmdsZSBicmFuZCBjb2xvdXIuIC0tPg0KICAgIDxmaWx0ZXIgaWQ9InJ2Yy1sdW0iIHg9IjAlIiB5PSIwJSIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSI+DQogICAgICA8ZmVDb2xvck1hdHJpeCBjb2xvci1pbnRlcnBvbGF0aW9uLWZpbHRlcnM9InNSR0IiDQogICAgICAgIHZhbHVlcz0iMCAwIDAgMCAxICAwIDAgMCAwIDEgIDAgMCAwIDAgMSAgMC4yMTI2IDAuNzE1MiAwLjA3MjIgMCAwIi8+DQogICAgPC9maWx0ZXI+DQogICAgPG1hc2sgaWQ9InJ2Yy1tYXNrIj4NCiAgICAgIDxnIGZpbHRlcj0idXJsKCNydmMtbHVtKSI+DQogICAgICAgIDxpbWFnZSB4PSIwIiB5PSIwIiB3aWR0aD0iMTcyNyIgaGVpZ2h0PSIzMjYiIHByZXNlcnZlQXNwZWN0UmF0aW89Im5vbmUiDQogICAgICAgICAgeGxpbms6aHJlZj0iZGF0YTppbWFnZS9wbmc7YmFzZTY0LGlWQk9SdzBLR2dvQUFBQU5TVWhFVWdBQUJyOEFBQUZHQ0FBQUFBRDIzdHY4QUFCRUUwbEVRVlI0MnUyZGQzeFV4ZHJIWjg3dVprTm9TV2lDQWlrRVVCQ3BYdW1FcmlnaUNsY0ZwR08vZ2xkQnBVZ1JLMDBFRmFrQ1ZnVEJnbzFldmZRaUxSQVNRdFBRYThydU9YUC9TTkJBZHViMGJmeStuL2Z6WHNuWk0rMmNNNzk1WnA1NWhoQUFBQUFBQUFBQUFBQUFBQUR3RFVVVEFBQUNnaU9TTVVJb3ZZS21BQUFBRUVLMDl5cUtvc2l6M1dnS1lBZ25tZ0FBRUJDOGxCSkNhRm0wQkRDR2hDWUFBQVFFbHJkODRjWXFCb0IrQVFCQ3F2ZkpFeTRIV2dKQXZ3QUFJUWowQzBDL0FBQUVUdEFBK2dVQUFCQXdBUDBDQUFBQW9GOEFnRENDb1FrQTlBc0FBQUQwQ3dBQUFJQitBUUFBQU5BdkFBQUFBUG9GQUFBQStnVUFBQUJBdndBQUFBRG9Gd0FBQU9nWEFBQUFBUDBDQUFBQW9GOEFBQUNnWHdBQUFBRDBDd0FBQUlCK0FRQUFnSDRCQUFBQTBDOEFBQUFBK2dVQUFBQkF2d0FBUVFaRkV3RG9Gd0FBQU9nWEFBQUFBUDBDQUFBQW9GOEFnSENDb1FrQTlBc0FBQUQwQ3dBQUFJQitBUUFBZ2VNOGdINEJBQUNBZmdFQUFBRFFMd0FBQUFENkJRQWdXQVlEQVBvRkFBQUErZ1VBQUFCQXZ3QUFBQURvRndBQUFPZ1hBQUFBQVAwQ0FBQUFvRjhBQUFDZ1h3QUFBQUQwQ3dBQUFJQitBUUFBQU5BdkFBQUEwQzhBQUFBQStnVUFBQUJBdndBQUFFQy9BQUFBQU9nWEFBQVFIQUFHb0Y4QUFBQ2dYd0FBQUFEMEN3QUFBSUIrQVFBQUFOQXZBQUFBMEM4QUFBQUErZ1VBQUFCQXZ3QUFBRUMvQUFBQUFPZ1hBQUFBQVAwQ0FBQUEvUUlBQUFDZ1h3QUFBQUQwQ3dBQUFJQitBUUFBZ0g0QkFBQUEwQzhBQUFBQStnVUFBQUQ2QlFBQUFFQy9BQUFBQU9nWEFBQUE2QmNBQUFBQS9RSUFBQUNnWHdDQU1JR2lDUUQwQ3dDQTNnZmdEUUlBQUh0eDVmOHZRMU1BNkJjQUlJU0lRQk1BNkJjQUFQb0ZvRjhBQU9BWEl0RUVBUG9GQUFoQllnbjhEd0gwQ3dBUWNyaXI1T3VYQTIwQm9GOEFnTkNoU1BPOC8zV2lGd0xRTHdCQUNGRzBLdlFMUUw4QUFLRkg2ZnlGTDNkeHRBV0FmZ0VBUWdabmkvemVwM0oxTkFhQWZnRUFRb2JpOStiL1IxUURGMW9EUUw4QUFLRkNpYmJYL3FzbU5vSUI2QmNBSUdSSSt2dS83b2hCYXdEb0Z3QWdSSEEwL1h2ZmN1MTROQWVBZmdFQVFvU2l0Zjc1NzNqMFF3RDZCUUFJRVc0cDRIVllHNUY4QVFBQWhBZ1BLZXh2RHBaQWV3QURPTkVFZ1BqNTBFSUhZYVVvaVk1aFJ4UnlqaWhFOXZwenhzSGhWRWhFY2Fsa0REdWkwTFAremg3a0UzRm5nYkM5aWJFWDBTTEFxSDVKTEpTT1FLV0VFWWxwS0xDa0VNbzUzTlhCRkZORllEN0xSUmlsRG8rR241ckoydUd6dTZWVTBWcE9EUTNIZVI4a0twdVRMbWZadXhMcWxHMVFxc0RmV0ZwbXl1RWRodzk2WlB0ZmRrZmtYWFhpcWpad2x5aVkvYW1Vdzl2TlowOXhpTEEraXQ5ZXNQV3FaeWhvRW1EZ3N5T0VKUFIxS0pReGNrMFRWTTh6WUlTZE8zZnVkTVpwSm52c0tWZWZCSjhIaTFQQ0NDT01VSmI1b1dwL1VXYUk1R0ZFWWV4YWIwenp5MDRJb1g5OWFLSy82WjJRMTEreGE2a3l3aGhqaEZBcTVZNjlMdUdFN2k1V1FFUU5IQlh4ejBOaGVUcTFjcVdQcnJsM1BNc3JSdDZ2OHUvMGZKSnBvSHFPNThxeWF5M05DTDFXUlVxbHMrTU10NW5EblpqYzZnRnUvWldORzVmOGNUWFhQck1yc3ZTRDlkcVU1K1d2YkZpMmZGdXVjVU9zWlF2SHRZZWw2U05paExEelo5TTl4ekpsa250VDlqelZOMFlYK05mSEwxMUJad3dNZm56TUlNclJGZTgrZm1jUjZ5Y2hLOHRxV1h2VnQ0eEViaFhkYnlMbVdweW9kRjllN3hLVHJEQ0xVVWI0S0pKN2srOGZMM0FibWRwSjUrVjkyT0JKRnpTbTJRejFobENXZGF0c1N5UUdLYXJKT05VM2lzbmZkSTh6ZXBMSGFNTlBjLytxa1IzakkyKytlZnoyMXpWRGFtVjB3OEFnTGN6MXAvTENIcFV0M2tEZlZ6M1haOVNuaTk0U2RWWU5qWmV1bjZoZzNZbk4rc1dHK2RJdmpsWXIvekV5ejNhVWwzVzZJWDlWZDdPSldsdEJXZGtqMXVyVG9OeE5Kc2hhczEvVUtjcS8rcFdYN2VIWm5XSnZyaGhLRWU5ZDN3VHQwUTBEZ3pRM2J4TnM2Vkhad202SGJsRFBjcG42VkZ5TTZQNlBqTStFYlJUWmRUY29lYkxsOHNXRys3STF0L04wT2xGL0JWMG5lVmtmTi9DUVl3ZXUxL2N1VGJkeU54Q042cmxHVi9hSEJzVTcvSzFmakRHbUxIa2k2aVk2eDdITW51dXJQd1llOU1BZ3phem9WZVdQN25KYlZhQjRMZm1WVXUrSFJUTG9OVHplalJVVjYwTml1MzZOMEtOZmJKbCswOWo1SnkreEUzcDdXRnA2dEt5L0svL0VNZ1VyUGNwQTlnWUU5QTBySHV5UjZZazN6WDdNSmpkWTVHdHVRejhNU09EMkwwdFBiVi9TakZxVFZoY3RQZU9qcWo5UkZvaktlN2ZSMG5VV1hmd3BNTStSY1Z1KzFRQ0RYajBpWnhLdFJJM09ISzcvRmFQOVV6K3lSTUdpQnYwMXdrRDIvVkkvamd2RVE2elU3K0MwQkhwVDlEdEYyOTFRejZhSkJBQkROTFhNdGVBalN3S1owUU5hTWx1dTNqTkZpKzUveDJqcHZoTWttdTYyZEcxUnMvMFZzWU52cUNib3RyLys0dHBmdXRUQTNUTFYrS3YwaWVsWHlVejI2U09pL0c5L01jYVk4bDdjemREbFZGMTNZOFZmamtKSERBS3JYNHpKd3l4NERlL1NsbFZGMVlRY2EwVVRpQVpYR3lKRXZnalRTWUQwYXp2Lzk3OFZzVzcrVUk5K1ZWMXJxcHFwUGN3NTVTV3RNcFY5U2wwcEVQckZXRnFQOEhkR3BNOFZYbmU4QXgweENIVDhRMm5NRHZNVEFYMjFaZFZOZlFMeEc5SDlEWXlWcm9Ob2h1ZlRRRDFJd2NSZTYwSCt5T1ZHSWwvYzM4UlVYZ21mZm16Q0JITVBPdERjblB4dGVhOTBRSjVrM055UHd6NGNlMnpoYnkreEducGpFUGo0dlVrSG5qT1pxUFNRdHQrMVZuVlpZbk1GSFM3dFpLaWNWRlM2SS84THhvYzh1bzU5TXNXajdHZmp6YTdrMEw2LzFEYjZLcFdkTnNGMDlpOXVDTkNhVE45ZkVzSzgyMGxxVy9odlhUR0JDSUlnL3J6ai9TSG1IQkZyYTNSRmFxbHVRRjFhSzdqWXhaQUhvcXVsNE9JeUQvRlR6QlE5a3VQNHFoU3gyMDNrQnVwdDdHeEZON2QxcURHMzZxci82MmxGOWltREF1UFJublJ3WUZpN2swdkp0eFQrNDZOSjZJNUJFSnlmSXIwNTBjeDJaa25yZEJkdHF2b1RXVFNmRjFmZlNQR2EzaXE0T0M5SWg3di90Y2o5VUNQT1BwdXNzU0NrVWE4WUdBdEpmZmJGV1pQOStPR1IvbW14R3pPZThFbzRiMmN1MDhmWFg3dkRBQU5HOU10eWw5Mm5KNWw0RlIwdHRQNnl2MnJmeGhZSjdCS3BzUkhqcDdmZ1l2cEcyM3MyVHBJcTJReHA1cy8xcjRnUk02d2FGOUZSVTR2cVZzL1hyY3YrOVMvS0JPUzdwQ05mRFdNQmExTEYxMThmRHZkWlV4QXE1MWMrT2Q3NDE5ZFU4MDdHdURybUpoQmJHcWk5VStRVjhLc25XQi96akJoaTM5emxqZkkxYkxpRnF0MTNUVm1kVDJqRUNBdXo3L1JyV1JJWUFYczJiRHVkNHYvMitlZjQ1amRSL0JFUTFPY3ZQL1dTMFpScEx4M1Q2S29kbFR4U2NMRk5lUU5EUjRHNnNnOVpZQThTNEpNMDJHOGxpUmcrM05MMDZuNmh5NWgzakxBMis5b2JBK1BGUWNjM0Q5ZE9wKzBqdnYvZUcwRjhRWERvRjNuak1ZTTN1bHByLyswWTlaMHlXd1huQ2ttZGlLWEJOOUwyQklWVytXUndNK0l2K1JwbWNZb3RKK2xZQTNPOFB0emk3Qk8rQ1l3RkppMFAwL20wVXJ4VGRPbzF1am1DajREZzF5L3BVNFBEMW1ZNmpDS3E3b0Y0V2VUQjBVbjNUbEZuUjhIRmI3ekJhbjRSSXMwbzdaZjFMenAwbU9XVjZ6OUU4MncwSFRIYzh1eHIvMUkwSU0vVThYV1JzT3h6R25COVE1OHBUUUFJQnYwaWpnK01mWDFQNkNuOS9hby9VZVlLTGlhWDFGdTZPeXNKT3ZmcEFSUXJWUUZMbXVyMlI5a2VHbTVEb2lPZjBmckxQblprWDN1eU95QWZaNzJYd3JITHViVVg5MUxEUjIrK2M5QkFjT29YYWQvSHlGM3U3bnArUFZqOWZkOGdta0Q4dDk3bUVrVVczcEhocDJkbWJKYWx5MU4rbUoycHRzQ09UT2lFMnRwK21QU0pMWFhzTXlRd1grZklLbUhZNWJRVGZIUXYzWTR1R1FTSGZ0SDNZNG5GMFprS0Y3K2U2azg4VTBRaE9IUjZQRWtQQ0M3Tzl0TkI4SlFhRkFIN3d4SWwvbWpQQ3lWOXJjbC9NdUVubTk3bjExc0U1dXY4T1B6c2tiZ1hCUmNyUFZHVUFCQU0ra1drZnNUaXcwa0s5OGtQcWxhQWZTdTQyRkxuUHJXS05malhsTzhKQ1Y3L0RVS0lOQzNTNW9LNVhyUExWeTlKaXdYa0dtcFg5dEt5d0ZoQ0xSdUhXNGNUOVdRTjBlV1hXaEFBTktNMnZsdnZjakZLODlidEdjdjd2NWlxR3J2Wk42ZWYwMXVlbU1mMS9YN3dlNnBaYkZRa3dRTGFGN3F5ZTFnZ0hTdVA2cXpyU1lkYjBSWVBpaEZDQ2FHRU1NYWtySE5HdmZSYlB6WEozcmZwUHpxbWpQODZkNWF4S3Jkby9mbkxQNjFXL2MzejJyTS9wUnhtTkRaR3MyZWg0K1A3czQyMVNlWSt0NU1XTUprWlkweEpMSzExKzNacmIzaDFPTWtxQTVIaDZ5NmdWd2JFbXZPWDV6aWRrUkUzNG5LNTd1ZzRlWitHczR3RzZ6ODZVTzl4U1kzVXg4NlRCZmYvb211ZnRXTzlJQ25mamlmODg1Zlh1Q1MzeStsMHVsd3Vsek1QMXpXY041TC85d2kzMisxeTZEcC8rYm9qWjdUWkp5N3UrU2tad3ZGT2txTHBtUjJiMVAyT1l2bFZjaFpyMUhQV2NTMTNiVkUxSHF0cnkzN3RwQTdsbkU2WHl4VVI0WElVYlR4d29hYnNtVENxR2VXZm45SkxpbkFYK29RaW5NV2JESnh6VXNQN0hXYjJTTGx2MUdyY0F5NGN3Q3I5NGp1ZnV5SVRCNmwrK0I2OUsyQ09KWHBQUy9wQXc1QlAxS1ByaWtzUkwwb3BRV2ZtbTZ4OGhKRTdOTFhXcjI0YjlTdHl0WVlTN0gwOS9zWXlPQ05xalQrbWZ1Y0xhazF3VUVQMjYzckZ1T2lOMlRlYmVjeWs5Z3YwaSs5UDY0eHNNZnVVQmFlMGhoQ1MrdmcwNVM1MHlNQWkvWm90dks5SW53eVYwZU5UT2tzU3AralZMMjl4MVVRampncDZwVVo2aXRkZlVKQ2ZmSGZ0TGZuNkpmbGZ2MVJGd0l4KzlWSFBmblZ6MzNIVmFXVHZJNnBQV21Xb29aNjkvSHFNYjNOYmN2ZFV6WjZ0RklTRXAyUDU5cGR3dkpZNDhrK1ZNa2VIVTAvVFFjUDN2YlFtZW1TZ2grWUc5WXVRb21QRTc2SmVmekM5MDRlTUtmZXFwenBXY1A5a1BhUEhEWUtFT0F0M1FhWmZjbTNiOUNzaFRWVUJtZ3NrSUxLM3ltQ0lEUlA2clNTbzNjNCtFWjBpRTlsTFZjRjZXYTlmaE5DcU04VzVEZzJqanFiMk5pM3Y2TlJvZE1uQUwvcEZhQnZoaU1xcmI0T3dZNTMrNDlaL1ZwOHZieUVxb1E0UCttaEJYZVZLdXZXTEJrQy8yR1lORTZhdXY0em8xeVExNlh4QlpRVXJacUpLQXNKVHpHYW9aSi9hUXVWSko4NVVNUTRPeFJyUnI5NnEwd01qeFNacitLd0hsWnVoN1IzdGhUQlN3Qkw5bXFWK3MzRFZYQmxBckZwZjRncVErdG1NRWJzRm5lSy90QmV2cjBoR0piMzZ0VGtROWhkajcxQjc5S3VLU3UrZnFuNDhvYU9mT0kzWFJPcWprcjJHOEZuTzNyS0tBV2lMZmhIbjY4SlBLR3lDMnJwZTFQaUtZZ2tNV0xQL1M0T245djcySXZPc21hN1JZeHZ1bGRYY2MxQ2s5cXJKZWhZTEdxQWowYjdaVEhCeHZrTDh0STNMSkM4MXMyZm4yV3ZpNnF4cWVGQTFkWGxHMVRUUjlkRjhDNHFxWkQveXVkT3EyWHRuVno4cy9NR29HRnRDUm5ySGpqYjYxb1VTOU41eEduK1pOS2s2ZW1aZ2dmMDFVOFBkemlraTYwaVBmamwvNXc1Q3E5N0RIYVArN0RCbDEzbGNsa3dmOHVhV0JQYVhJeUQyRjB1Sk1XNS9IWFVhTkwrbWFZeXJVRlcwQ3FVME1Xcjl2YTR4Z0dIVncrSmtxT1hyWDNsUGI1VWcwNWxoNG9IWVpMZjJTWlZaWmRBckEvUDZOVVBMN1dVRSsxaTh0K2tvUjJWdU1tbkVLWnRZWTNPdXQ4SURzYlBnZy92Y0VUTDZ4ZDUyV0s5ZjBpeXg2NFRtT0NmMVJFSzBrcGM5blc2SmZCRlNOZFhRQ3B4QXYzcHF5VFpaVU92RDRiRUFscnhSejZyQTVPTG9sb0YvNGtlZEZzd0xTSTB0bVQ1Y1NCU3VvNkJEUFdTSC9JM0JrSWJYOVZHaW1jWWY1QkNaUGlTRURHNWlmWnJ4UWpOang4Q3JXaFBhK3JMZ1lqT2VaMXBDWCtHODM5czVXck5QYVMrYUI1YnNPaE41M1FMQnFLNWNPSFEwZDd4OWo1NmZQLzhjQWlFQy85aGZwSlJnOURoR2g1YnliWWdXaERUblp2SnJoR3JTTVlJU3BrWm9LMTZFWUhYZnl4M2c4KzJ2TGM0QTJWOHNwYlRWOWhjZExYVGRxS3FqSmhFTEJTazl6M2x6aEQ3b0MzV0ZmZXpOREhpcm1yVy9CSjhnVSs0TGd5NG1ZWUhlZlRHRElHREFyUDJselVZNC83RmdZSzY5TEhGY3Q2TzAzd25aeUIwWXQxS2ZhN2kwVGxEQ090cUsxMWpRVnJOeVF1bWhKMzNvSXRZZVlCblJRM0NQMGo1RlJ3NjVUd2s4SGpyNzFrOTNXMEdDaDEvV0ZibHduaWhHcE5URXBrZXlnZTg1UXF1RXZqdDVwU0dQNkoyZEdOL05SUUR3US94NWVUbi9XaFhOVmdibHYrSS9ld2pKNWZZcnRJdDZ0eXZ3UUtUTnRiVlVMOEhGN3dQOUhQV0Y5SDJrZzhYWjN4c251RGo2b0s2MFRnbE05bWErejBUOXQyaVZkZFJoWGRsN3h4d1d4WW15YVRGSzVDSWJIL0lPSExWbUR0QjlELzE0UUNrQ2dCL09UMW5HdjFSZnMxKzVpMy9JN2hjeUlXUXg0eTVNcVhwQ3lLS05iSzAxRGZTY3JmblgwbjRKcmFkT3Y3SDJvQkdoai9maGQzU205alpmaktuUDJFSlV0SVE1L1hPZDJaL3RMekxDUzlvMHN0ak92eFFkNnZiWFhlKzNOdkpTVFJsVWxnQmd2MzVkL3RPQ1JHcFVGazBmRXJLRjJ4TzBVeitGNDlKNi9yVldGYlFVcjRuZ1Y3L21odGhqZDN4WXhNcmtTb29XZWY2cjkrQ1JMUDUyS05yYVYxOGUzWW1mbVBLTzdnTkkxcXdVZEtyZGJIb2lhL2pqdktRUTE2KzczbWhoN01haHo1ZEFEdzNzMXkrSmYvUVYxWGpTRWFGOEY3SmxYa0lJOFhDRFdVbmRUSGtnMG51MUZFOFVSMkZleUQzM052MnRUQzFaME1NdStFRjNjcFA0TmtzYlgvTjNva05NUjZmcXp0NHI4am5xYk5OazNuRW0yTDBZeWowTWJUUGpmcVAzRGh0VEhsMDBzRjIvbE1QbTNjUmQvRUgwWjR3UVF1UzUvRjVOM1lWd2ptQlM2a0VOWlpTUytkZlNOdG0vWkdWMXJ6SWh3Y0xVQlBOM2JLeitBeGd2cnVGZThyVWR3eUZZemZ0cnJvSHFyRjNGdjlhMG1FMVBKSVBmaEtHc1gwVWYrYksrOGJ2L003VTJZaUVDdS9XTEtPYVRhSDRyVng0MjV2M3ZOdTUzM0ZJOTNzeWx0UUpqUk1NMFJjMWIrZGQrOHdUQk1GZm43eDJmUkZxV2Q0UmcrbkROSGdOdkUxOTBxSThCdWV0aGZsSS9aaGlvajhnQTB4RnZUTi96NDMrSk5JVDFxOHlMMDJQTjNQL1FuQWNJQURicmwvbEJrc1Nmbi9zMWYyL3daZTVwbWxSOWk0ejhxU0R2eHpYRTdoVmMrNHlFblAxRlNLc25MVXZxWDRMSFA5dHJJRUgrYmw1Nmw2N3MyUnV5a1FxdEZneDJXa25CNEVFYUlwUjljWFJKY3luY05mYytOd0hBcnZpOUZ1bVhnenMveCtaZjY0Tys1V2JmWC8wZFh5aVlRT3lrNnNEb2FNbS9sdWRlRW5LTXIySlZTZzM0anovdEt5TUpYam5HdlZRNGlqMFZ6T3l1U3pkVUlYbWgzL1dMMGVBTDFHTGFMbSs1N0JYVGlaVDhZV0pOekNFQ1kvYVh4amZIZkNpL3Bsd2ZRdmx2ZVZqSmxhQjQ5V01aTHdrTXNOYXFnOFJLTmZqWGZ2T0c1S04zZkJsbFRVSk9nZmY4UWtPZW1YUXI5MUx0UW0rc293VS9vVmtHclpwUCtSUGl0OTFxajM0eEVtNENWdldWSlhkYWtBeDllbTRuUkVNRXZ2c2VTMUtoY2FhVDRFOGZ6dmhiSHJMVzhzNytvTW1iMUhvcVpVNHZnUWVpeWhRZ0ZTeXhzQStWMEh6MjlZWU5zNlRrVWxOKzI4dzFsSU15ZHdlbGxGNC9CY0FJVXlqWnFlaUlpY0dXR0t6U3hZWGNQZkUwZVk0dEE4bUszRXNYUWxLL0l1NzVvSlpGU2RWWk5HM0szaEQ5eUFBSllQekQ2UnIxNjREWjg0MmR4N21CME83WGNvQ2tWMzBQY3JRZ2Z1RXZLanJ1V0c4MFByamcvR1VyUXptNGR4bzQrbE51cGp2K29hK25XVk94TFhZNi9RZENLS1dTVkhqQ29BYi91UzQzUEMvUWs5OXE3MHU2NGg4K29TMURRUzNXaDJBQWV1bjJkeFZtSVgvMmhBa0c3UExmS01FUDBNcTBqWnVTdWJ1RDVRS3hMZmlidUNSMUo5MkxVL2pYV3FrNDQ5M1drSDl0a1RjWUZ1eXBnWHlrR1RGV1pDMkl6N2ZJYTNaVzdXOElZWXdwaXFJbis4V3kwWXdYODF1dEhyWGpNU2Z5VXowVmV0MUt4YWUrZnRsU3E3SGNuQ250b2dnQWR2aHYvSXQvYWF1bTExamllMkJQOTJoeGdxZnFFZjJVUllMOGE0cnZiUzJRaDQrQyt3a3I1Y2R5cnlVTmxzekxwRlNQQkRJdXBOU2MrMnpZQ3NPcFh0ckZ2ZFRRRmsvQlp2dzM3SENvdVNZVzcvalIxSnBXSi9yRXp4T1R3dVFrVHhCayt0V0hmK21NSnZzcmd1dkJ6bFlYN0l1NUhvamtGZldwb2cwQ0Q4UWV3dHNkZ3VBYjI5SUR0K2xBVXk3WlkvbTd5d2Mzc3lBRGZ2eCt0c3YrK3JuNGd5ZGx2M0hWWDhXL2Rvc050WENLdHNmTElkV2xsR283ZlVrSE94SWVzR1ZFYmZqU0E4dm5EeU5hRVNOeFNRdHdIN2N2bDM4cStLL1p6TVFFb21jcS85cVRRdjJxS0RpRjgxT2p2WXZpSC8xaVVWbFA4bHZ0azFMbVp6YjVSK1RzdnV5SCtrVnpMNjAyWWJoczQzOHlkV3lvUmMwNlJvb1NoTVIwbS83THYyMUt1OFRyMjBiZmcxbEVZTEg5MVVzUTQxQmIrSVhPM0N0ZlhTejRyOHZyK1h1NDFITVJuY0lzbEQ5QitHemxPOE1kcjUrQy9qcklxbEhjaTBuL05iLzFnUi84NUpCZlBBWDRZeWNUK3JXS2YyOXBHMnJ4akdDQytsem9kQ2RsVzQ2YS81Q2Rrd21ENXc2dUJSc01XR2wvUlE0WGRPKzdOUTNhK05PSFM2KzN4dmpISkwwY3Jack43L3k1VE9INkdSWEVERnArMUdpemVZdTRpcmpkN3NnODNFSWlJeU9MRkNrU0dWWFVvWHN1a2xMaUhjZTNnb2ZjYi9ieEMvWkRyZkpEWUMzQkx1eDFKdlRyQlA5ZHFlT3dmQzY0YWovQk9PZEFpUFFscm5JZFAxdit2TTJaSkwyKy9PMEdKYkNoR1JCQ0xObi9KYjB1T0QyUWFUcDZ0d3QvQ2Y2bjYvODVjeHkzbjY2eFhpMmIzS244cjJ2SUNQNDhZSEZCSHovZjhMNlVwbWtzZ2hGS0tLR1UwTHd1a0hKTllNYW81RlV1UDdqRGlKL2psVWYzODFwWVdsamVwSDliSlJyUW1hOVMvT3hQbXhucFozQ25SV09vMWF1Y1VVc0Z2MW9YRWgxSlpJVTcyenpqRjFrcFBYRGduazkySGpqaklRRDZaZjdqZTFnVUkrWVhMUTdVRW4vdWI5bkY2Lzk5WVYwVDdpRXFHOVNHMjJ3Ulg3K2tCdndvVUswRWt6c21lcGR5K20rSktXck1mLzdRa0hkNWx4MmZQNUJ0NmhXSzVROCt6dnJoRFU2d3gzdUU3WWpYSHNMS3JPRXlSSFNjNkpMZzM3bnJqcTdUb25VOS8rVlg0MzN5eTg4cjBxNkdsbU1MSUVFNGY5aEFHT0Z1bnBhUHIrSzltcjBqR0Q4eTNRRDFIWTdyanhvNlFsZ3dvNzhzdzYrUHkyZ29jbVhLYXU2MTFrK1o4OStJNCtlYTRvY1c0VThiczR0bUVqN0N2VkxaNGlwRURCc2h1cnc4dU4zblhTVXJ0WHRuMVU5RDZ2azMyM1lUTjMzL2FxMHlSV2x3SE9jQWd0TCtVdjEwWEQwL0VUMXFaYjJXUXJUaDMxL0l2Sms5Z1RzVDF1aG50WXc4bnc3alh1czZNb2ZYdjNUbnB6ZzNSR0lmWmczZ3ppQ1NjZCtubWttYWZ6NUdoaDk2WHFrVTk5SlJNd2VQeUh6OXVrV3hkUDl5MU5pQm9zc1orNnh1c3BpeUhzWEJydlhTMUVTWExibmNaYXEzYkJJVGtGZmEzYno1NkVPclYyYzZKS1dBN09URlFXYVVzcnovWklRU1JpUkNxRUlreGdqTit6OUtLRkVvdmZadlF0aTFXNi83SDhvSVZjaTFKUE9mcFNKUm1lYW5sZmRUaVNpVU1rWUpvVVFobEJHYWR5dTVscjVFR0NVS2N5aDUvMUFvVlJnbGhESkdIVEtqbEZ5aEpDOEJSZ21oVkNHU1FnaGhVbDRPRWxPb3BCQkNDV1VzLy85TENxR0VNTW9vWlFxbENpV0VPQlIyclV5VUVVYW9KRlBDcUtUa3RZTWlFVUpJM2s4Skk1UlJTV0dVTVVvVlNoa2xqTkc4bGlPTVVNb0l5NnZDdFFSbGlSSkdGRWFsdkhBQ2VZMUdDQ0V5b1FvaENtR0U1VWZ5VkFobGpER2lNTUtZd2doVEZLWXcyU1BMakJGS0pjS1loeWtLQzdCK2xaN1FRM2o5dCtNYXlpRFlYYldpMFAyWDF2TW1FT21nWmFwaXNweXZYL0gxZVZyYmxQOWxLMnY5L05FeW8wUEpGTUVNNGtjUDVKZ1FFUDdoYWNjays2ZStwRXA4QzhxTWZySHpmb3Fja2p4SkhDYndhOHZYZWJwTkRoZnJnaVlsOVF1UG1seVNISVFvek1FVUIyT1NwTWdPd3FoTUhJeGRVenVKRUlVUWlTaEVVaVFxUzRRb2xNcFVrbW4rVnlZcFJDS0twRWhFa1JRaUtaS2lPSWxDaUNSVFNhWkVjU3FLUkNTRlNGNUpraDJLSWluRXdZaVNKNW1TUXB6S3RXTWNKWVZSa2k5NmpPV3JxTVFVUXFtaTBMd2hBY3VUT1hidGcyQ0VLWlFSaGRBOHlTS1V5VVJoaWtkU1BMTFhReFJQVG80M056czd5Nk1vRG9sS2l1Zks1ZHlzN096TGw3T3ZuTS94eURhdGY0bTZBRWVKUWNOVXZnUk4wNGVWR3ZIdkwxeXZsZHh3cmEyTHEzb2FiMXpQM2NsRm02N1hIUnZFaDc0R0xWTWFQc1NmUVh6ZmVMb092djBsK2FHZkZKMDdZa28rK2U4U0xYYkpxdjdYZVUrUGZ1SkdZbFBEOG1Bd2NEMDNhWFJINWNybEN4ZVBIemw1OHZoZlo4OWxXNjlma3UrUGh6b29LZjlnMThacS9WUGFqMW8rWWozVGgwU1p6ZlhXcCsyL1VKMFZXc25maWR6eVBkK0RBTkg1SFBPQ2YvcndXZ2VmOVdSZDNzSU5uZkNqOFoxYWxLOWZwLzB4ZjhnUHZYbklWUFlDMzVPU2w4d2ZUVTRka2xTMVUzSUx0ZHZYWm1CeEI0UXJVdkhpNWZOUC9EdXdjOCtSazZleW1LWDZGVjFlY1NtVUVrb0x2UFhSOGJFMUUrdmVxdUVyK1BtQ2xpSUlUbDcyc1FpUndUV2hhSTh2MVdydm5jV2ZRR3hWM3ZlcGlVMzRKMXNvUDRUUXUzS3EzMi9jMStpTFpsbUdPOE15ZkFsUUFqcWhhazQ5TTVnMTNYek1MVTZpRUVJTGZFV01WaXBWdVhLOXhscWNwMllya0M4UTloU3RWcTBqMmJObjdiNFR4eTVacUY5ZHVwaXlEc2RwNlVKdXZZZDdhYjRQaTBoZXhqV2gycFpRMWN1TURkekpTdWxCbi9HbGFDOSthbCtkQzZWM1pOVUgzTzBEOVY4YVk3ampwMzZLc0srYm84d21ZZFRsdFB1QnFkV213NStqYndNM0NUVnFkTTA0K01QcWxDditQaitGdzd1SHRmenFFVDNUaDRTUU9meG9mbytyUzZyZ1pQaUhmSjRoNWhBRWQvd3hwTlltdkNQVHVkZEcydUgrZkNTd081Y1lzOGRLb1pYOVorNk16a1czQm00ZUtyV2FPS1YvelNMNjlNdW1DWVUwVGFkZk92anVFY3Q5VHVnZFA4S1BnYWdhVG9RSlRwUlA5dWxKVjVNZkgwbit4dS9QbDVycEpNOE80TDhIWDVRS0NtZkprSmdvODk4RTNNelBTZmc5RmdBRU5KbzQvL21hVWY2TEg4Vmx1Q2J6SzU1L1V0QVBQaDBxNU0rRzhtNW9GYTBhTXVqeU91NXA5L1RmSC9yNG8rQnNtSms1b2RCWkZPaHRWNzMvQXVFZUJmWUtzOXhRd2Nkb0R1VXRPNElrYlJybm9CSWh0T0RPTDZybGNkRnJZMTRxUmJnaks5U0t3Qk1DTm5EWFhTMitYcG9aYVAzNjhHdE52ZDlBdmQ0UnluS3Vma2xkUDFUdEVyN2w2MWZIYVlVRlV4SUUzd2dtN3cxTjR1TVoydkpPM3JXWGZsNXB0ZWlXcE9FNTFQZGJyUWFtMnBIcXBtME9SbGkrR2pGRFhqQ1M1SFNYaUs5d3grTng2RzJCOWR4Yk0yYXhwdFVIKy9UcjhIaE5ZMGVCUG16aHVBNnZPMUdCTzRINGlacER1ekpyUEhlYzJicG80WWhEdC9HREU2ZjlHbkx2eFpXdWU3bmhTejY1NTR6Rk0yY0IxcStTTmswU3NuUS9WV0RoSi9hazZ6Vzk2ME1tT1ZmT3BoUG5KN2ZVck44MklZRFBPSHY3cnBRVE9aRWxFK0xpYnEyQWZqOXNxRGloeGJUMUZ3S29YM0piVGJPSHBGWUYzWnVyUE44K3k3dWxsZm9XNWl2Y0FCNUV1djl6SGQ0bDVOY1FYRnZmL3pJM2dIK1ZWNFlvb2JlY0lsRFVhR3BUV0gwLzFmaklxemxCL2paNWp4elo4cVc3OU4zSkRlNE1nSFR0M1BiOS9zdWVMSTlDaU5NVjRhVE9xUEpWN3FoV3JVSUpkUDloUU1mcUU3N05ESmgrS2QyMVRYM1FGdzJjRExtUXExOVMvL2RVdDRETjV1b1g3Ym5BbzkyN2hNeG5JZWlTTUxVVHQvb3YvclRDUVArc3BQd3JrT3RmN0JRSjRwUEp6WkRXOWxBSWREUHlsU3RuVXhiRzFtbDB2MzhsN05lZmY5OS9OZWNmaXpLTEVFTFMvdWR5UlpldFVMWFczZFVnQUtGTzFWY2RQeDRKa0g2eFY3N1U5a01uLzJqajdkellUQnNVYnVmU2FxTHFyT1dpR2Z3SnhHSTNtbThWK1Y5bDJ1K2grRlprOStmUElQNWFJVk8vOEFpODFLdjRJZjZoSU01VHJLbDBCY2VoWHZESGcxSWVQaFF5TDFYVzhlUExQcW4yaU45aUViSkJhMDVtK25pM21OZWJkVEdEUkpTSWlXbmUrUjVJUUdoVCtaWG9PU2UwakRJdHR5T1VaeWRvSE9RMnY0VjdiUVUzcG1NdTMwdWp0Zm9rK0JYQmtWMDFDcVhILysxdm9SRjZuaGFhUWVUKzFERWwwc0N6UG1kRUF2emhURkhWVkxQeDl4T3d5LzZ3YStwdEQ2MXhVZm92ejFWNU5jVWZXWDE3ZjdtcDIvOFVESTF5VHgvY05QbkJoaU4yRVJES1ZCemFxMFFnWmtua3h6L1NHRTlZRU55Q2ZTWTRoNUtmWUZmVlBMMFQrYTN4K0EyOXZjTlErWUtiS2Z3dDNJODhyZDhiVGVFSGFpL3VCL05MT1dKUDlsTGxnTzcvT2x4OVI4aTlXRG1wNHpvOC9xWE5tUnlmbE56cngxUHFROGVjek44bjllajViUllCb1V0VS8wWnUvK3RYYXIydnRQN1VrY3k5bEw2SGY5czZiczlFbjNTcER0aFg4SzhOY0Z6Lzc5djQ0WDdUTjVMQUJlTTE0MUtROHd5LzljWWw2ajhsa3k4Z2xmeWhYL3c0dXhYTXpDdFF2dmZpZnZ2MWEyWDcwSms4TERnMFBQVEZzMTEvdFBQOUgzZmZhNnUwSGt0NmFkZFhyM2FmZEJBeUVMckU5WTMzdDM2eHp4cnYxUHpqcHZ6cHZnVUNFODQ3bFhzcHZvNXFwaGZuODN1dGVwcW5EMy95a0dBNkwxdEhYNTNaaGgrQmE0WmI5MlFkZnl4TXkvdEIwUVhubk54bXBxSHY1bDY2WUxkK3NSZnVEOWxlOSt5Q1J4dDliVlBhUjRkV2UyMlhIb3NxNThDaTRaMWYvQWs2RUxJODhsSWk4YXYvaHR4N2dmWnpYS1JlQWhrVUJWQmR6STFFUzF0c1V1MGVabklQVkpZNmJTcVlyY1FQamMrbW1XMnBVOU9JTTI4cWloWVdCdnIzLzJkNXVzRUlrUWpKT1dySjZINHlOd3hIaTJjbTZyVy9kbkNOUXFuMlNmdmY4SzE4L2FwOXpNUjd6RCtSS2NWbXY5TXRMNjhLNVM3bjhzWkR5NStzYTBQQ1M5N2FxZitJcU10L0hGMzdYWWY3SkFKQ2tyNjdQbFBkbHRxY1dZWHl0aTZucjRnVDNKVEU3dmVTekwzUjQxTGYyTXEvMjN0ZFRKd1lmazFUTlNwL01qZUZkVTdpY2xEeDZhR1VTcElrVVVvbHllR01pSXprMWkxeUovZVIrRGlnT0RhZDN3QlZDSkdPODY0ZWRSUk9yQ0svTmYvamh4ZThrc0xOL2dVVHlVYndheldxOEVPamIxcjJDY2tEbzBLKzAzSGNNVHlIV2N6UDNRenZUM2JmMFczNkNRWkNrdTN0bmY2YVAyUWZKN3g2VnM4Tkhma1RUS3ZkRVpIdVBDTHkrUHRmN2tnbi9aaGZvd2JxRTRoVCtKSlJ2K0MvT3ZQVCtOcTA5NkZESmg2WmlWM1RHVk1VUldHTUtZcnN6YzNPdG1qTzhteGZmcWsraWlKVTE3clZuL3c2M09Xd3Y2LzhTeUJ0SnBLOWh6K3lTTFhSL3BLSGxYci9hc2pybDd6M25idW5XTnBLbWMvMStQeUUwWnR6OW43NTJoTmp0c0tZQ1VWcTk0bWovdEd2TFJXZlRkZjMwbmJpWCtxZGxYMDFLNCtjUExMei9wV2RuWFUxSi9jWnZnSjFVTmRadnYraWROM2RIZmxKVERmZFhEU0FjeHFySm5FdnRYNmF5UHBLeGo4aHVJRS82cExPdmRMU3hFSlZYZjY5aCsycnk2Y3hiNTRQaTVpUnVUdUh0TjF0WFhKVFduMTh5a3k3eUtlV3ZkMm4vODhlQWtLT0xrK1U5WTkrMWIyczA5OHM4bkdWeWJNOEN2OUZFaFNiRGxhZjJkdklMK2kvQzB6UlJUekEvZGsyOHd0UmdRd09LQS9sKzlpOFY0UG8rczZWVmR4TE5ZdjdvU3I4N0dzWm40bVRhdkdITHR2c3EwemNwYkNKZUh4MVdkZlJGaVcxcy9Pd1AyVFQ1ZGsxOStXKzA0NUREMEtPYm8wai9hSmY5R21kTjNTM3haRkxVbDg3OWdqOEZ3dmMzWUZmdnRubWgzSTBrTWVMWE8zTDdTanBkeTlWc3NqK0luNklLZVRsMjErMGx1RlVuUzM1K21Yam5xSm1MY0tvMzlrLzVRbEw0dWYvOE93U1N5S2U1UDd4MWJqL3pqcEdRR2lSY0c4Wi8ralhHL29PcGlVUDJWSmRxYU5xcFJoL0M2L1VRc3YwcHZKOVNCMkQ2SU90Zy9udnk3dTZTaVlMUEFBNythR08yL2hLM01wd29yZnlYK1dOTnM3NzB1R3VNT3A0VHMxNzBQd21mOWEvMjNxcjloSG1IdnBxVU9mL2JJQWtoQmI5T3BjMDZqKy9Kc0xGOHQyNEdXR01FYmtFZjB6dCtPOExlcVkvb3UrenA3cXZxQis2L2pzL2dtTHllSy82R0h6RjhaQS9rK3FEKzVzYk9EckUxeDkzY2gzb1NVcy9USkwrd2MrKzlWaWoyU2NMMWc3MXBabTUzeTBSU2dtaCtkOFE4U2FXNC82NjVXTnp3Nm5uMmZOcXlraHpRNWd0NHhkWmVzekR4YzE3MXRWcjNhRVlWQ0dFNkxsanZkZVEvL3hNVjBRUnQ5dnRqdndiS1ZZVytQNDIwV01uOWJQSjQxSnVwRDdPSGNOM0lJLzd1eS9oWjlGRGUwZklUZU4vVnU2OWk5eWh4MytlRUVKSVZVVi8wMlk0OUxtYUt4VU4xc2ZsZERpa3YzRTRIQTZuMCtWeXVkeUY3Uk8zbC84bUdBM2g2MWpOYndOZlZybkFmNzYzdzMzTmtUYmZnWmEyRUxUOHdaTGgxZlZFUGlDYitaWi9xMldEQzJ0RTBtUFRVK0daSGtKTXJHRE0vcElLTC9PY2UyTUUvK2V2UHFqZHJWeXdPZGprQk9KanFqTUViUGt3dmdkaS91S1l4QmNwWlYwWTlDd3BnOSt6SmlGNTBTUDgrSlpqRGMzOTlFMHViUEl4eGhnaDJ5ZmYrRnZ2SE81dUFLbjdaR05WdXEwcC85VlpxN04xNUVLdUIrdFc4Q2MycTd3d09xejBLL3Y3TG04bkdiNTc4U3NIYkNoVDdzRzBqViszN1hBN0RKdFFvZnY2NzNPTTJGK3pmUHk2VkliQTlHbXN2VXlWYlZOcmIxSDFJUmkvRXIva2ovaGMvRTIrU3gxaFlIK1J5RlhXMkYva1Avd2JkaGhhejNGczRDYm80L2pONS9uWnJ6UTRldS9EVDNLUFM1Lzk1ZXNBdVZZQ0EweU9DYmZPcDhrNm94L3lOQnVQVkM3eHI0R0xZZGlFQ2dzU0RmbHYrSnJxUHlzWUlFcXZSV2grZ1ZyYjltcHE4RHZ6ekNIOE01enovcmN4ZndsL25od08vVXAyRjR2V3haZnpWNFJxTlRMVXR6VGtYdkt4YitFSHdjaXNrYkhSd0d2OGE3L0s1dDFNVjg4UmZFTFBocHQrclh0bXRiRWJ4NDArWVYrcEx2NXYrcXQ5NS8wRjJ5WWtlS2lweTRoKytWcDdaZlBUK1RmYys0am1NWFp2MnlvckRWUDNRSndsbUg0a2F0Nkg2OExqcFRqVmhWbmlKWEtRcjROMGhCRXJzd1gva285VHNZN3ozMGY2dkNIdmdVY0ZRVU1YS2VhOVRMMXZDUklaRlI5dW5jK3Vad3hGOUgxcXRMMWVVbGYyelJ2YWJmUU9Bb0tPU3pmdVVYSDBxbUNaLzN4MmY4SFhPbExyOUVmRnh2WlZ2NTM2SXZpeHRYeW5ieWNoaERnZjVONzcyd2xiVHBiMFA5OU50aVFaNy92OGE4bEdMQ0IrMHpNZlFSMDgzL0pUZWpqT1FQYU9udnhyeWdZclBFTVBqaEdNdmw0TnUyQ3plMGNiaUFFLzV0TkxkcGZMYzNUNTVHY0h3NTgrMk5qdzMxNDNtdXpOR3hleGJQL1g2dlg4YTFYNmswQlBIeElpM2F2ZXE2emlsNnc0SVlSVTUvZDg4K1h3a0MvaUhXMUpMQ1JsTWJIVUFJdCtndDhUWHZIeEtCZnp6VWhwaUlGbWZsQmcveTJ4WnVwNHNzQUE2OWNzN0Rxa1BVUFc2cjNsN2NuWi9palptUTBmLytmSmIwOURNNEtJekFOcG02YnR2ZUdQUGVJdDB5L1BLRUYvOWFZMm4yV3ByNDBOUUh1cXJ0dkwvRk9ZNmIyRUVOS1dmK3VQWWZPbW5CMWdTVEs3QkwxeFMvMTJkbWUrNW14U2ZPN200NmMxb0tudTdDTkZmcG5mV2JNeDcrd2JncmQzbUNQc3VxVGRyKzdTZDhPa1NmN1NsRXRiNTcvYWZ3NENTd1VQdWU2U05IWC9EWDlzbnh4dFdmeU5sWUxSbEtUTkFLdDRqNTB0MEVwOWYrSWwvZ1JpZDRkd0R1bnJpeVFnTzQ2SmZ3UDU2dWtDWmdsNjQzRkZkS1lXTVp4LzdWdGYrek55SjR2c1A3ZmUyanlhSURBMXY3Q280U2NKN0xpV2pjS3ZUMXIvbks1RjR5a2ovZWhaY2ZYQWtoY2ZmbTRGaENOSWlDcFJ5bnU1MElDaWUzMkhWZnJsRmJnZzByR2FvdWQxc2JVRkhOMkkrcTRsN3FXMnhRaXB3QTh6OG9OTXdrYkE1RGVzbUVGVTVnbnFVdjlGbmFsMWorTTNtVzlQdHNXaW9jeFRPck5QR2ltNE9Edkhvb1kvTjBhMGlCd1JmcDNTMnFIN3RQLzR5N2N1K0xWdzdOei81Z3pzL3hXTXNLQ2dXTGxTRWFVTFRSZmUwN2E0SmZ1L0NDSEVPVmZncXo5WncvUUgzVzN2Zm9IZjFQY2R4WEEzNFNnTkNlbWw4WWhMRXJyN3YvS29xeWNNeHhIT295MGlDcklnMTlGVmxmZ2ovS1FXK1I1dnVkYUlkZ01tNnNxK2lIQlhYQzNlb0kxN1J5L2U2eWVLQU5FakhMdWxMcHJmdEsxMUExRytvclVlLy9JNHRsb0ZBUmZYdmpQYlUzZ3ZhUVBMNHZkNkJhTkg4bXhEOVFRU2F0cjdMcllzWVdZQzhRbEN1M1B2bTVFYlZyM0t0cGNzU0NSN2xHaXA4NnR5T3BKeUR4TUk3aExmSzEyZWIwUzIrRTlsZEdRdnZkSmNjSFgzSHN1c2JKRUJSa2FFV1JRcFFnZ2gzNzZsOFlkbi83c3RFT1c3c3V2cmw1OTRZemNCZ2FaNGs4RzlDby91NytwYVJyZCs4VmJTRDQ0Vk9RQ3JXaGJTSUp0YmdIWXg0elgzSkNuRGpkM0xmaURoTTMxSUNDRlQxMWhRbHc5RXRVbjZYc2RCWEsvMkVUd3ludWZNZk5HbXJLUVBkYXpBUFRGY2RQVjkyVHBmMGk4RUN5NVZuZ3ZEWHNrN1JXTnM0c0dyQTFYQ284dmY3djNzNGl3Q2dwR3U5U01zT3o5bGdxRERhdjh2VmYxNjBHNzk2cWphcFNpeitkY2U3OGU5UGUzWE1OT3ZuUDRXbE9UYys2S3JEU1pvRnJDNkl2MlllWTQzWWhmWmYrU1JVWkdhczU4cGVtK096TGV5M1FVdWlHUjAyRVdSSW9TYy9FRFRFdGpNeFFIOE5LNXNuZk5hM3htcEJBUWZsWHBXMXJ2K3hmK2F4d3JtTDM5UzgvbXFZL3NVcWpkYXRUbWt0Znk0NmZ5RXArcHI4eGJjaERZR3gvb1hJV1NRNmZVdlFoTEZpeHZUaW1xclIxM1JRcHJDWDhtS0ZVYzVmMWVqZmlhTGsrR2FodEpZWGZFUDgzQXRGMlExTkN4N29IWWFsc0JXMUFoMEtaMFYyNHhHZlBvZzVFcnZTSDN4NXdVRG9mR3Y4cld0M1NQaWMrdW9ZUHB3KzBDdmt4V2NrS0craXNVSVlVUnh2TTMxTkhZTWVGZmRBR3RpNEFTc3p3Z0pNd09NZlBoQXN1azBEczhTYnVnYlVPL2ZXc2EweWIrSkpnVFdIdUZlT2p0NnBDamRseE9leVZUUDNmSDhCS0hWbmpiZjBtYjNqRTdtWnpmcTg3UXcxSzhWdzhhcS9lVDBxRDJCTHFYMzZOR05TeHZlMTVxQTRDTHFzYTI3OUozL0pmaWVSUWJZUWJIMTR6ekdIMk4zMTFPaDBmd2kvS3B1M3BRMGNBSldxc3N5KzhzUkxQWVhxU3FidHI5SUZaWEdUTGxMdFJoRkJvckwwVkp3YjR4S0ZWSVNWYWZLUzA5UXFYMC9Zc0QrZWtMd0dTd1RaUGFsSXh4N29FcS9xYjFpejd1RG9xQzA1RjE5dnprQmt5ZklHRlBTb3ZVdlFzWUxka3RVZVZKNGEvTmJMVHBlYVE3ZmhtbDFxL3BjdHdIUGhWODhscGxmTkdoNmxaVE81bTNCUTZQRTE1TzJqVkNaeEt1eWRLTHdkVnd0MmdGN1RzV05NaWxsdURoN1I4c3RLazVGNmZNdGJuYnZ5NEptNzlxWWhDRVpVMVRldEUyZjV3UkZRZG1Gblo4UGZYcHFPb3llb0tMejdUNkdkYzBNMlYva1NkSHlrMmo5bVg3T3YvRkhYWXJxNUorVHF3d3hzem1MbTJvVFlwWDl0ZDVGZ3NYK0l0SjQwL1lYaVVsVHUvdmdFM3dKb2FWZlY3R2dsQmJpRnRpbW1uMVBRZllKMDlXTWNVVndES014KzR0STB3WDVMWlBDc1FOeWp4UzNjdHRnS3F3VVhYL0FEekI2Z29tNVZTelRMN2ZnWERybFpaSHFuT1RmcUd2NmtEakhDR2I2MVBjWmw5QTlnWmdhWVoxK0JjLzhJU0d4aDAzckYzbEkvZjZEUFdKODlzcU8ySkdxVTVqVFZkcXJoZnJEUE5pemlNL3NJNXBOVkw5NUZyRmN2MGlDb05aSzg3QWNRVmRORnpYeUI4V0RyTGpGYWczNklSdXlFVFNjNlI2cFE3OW1DT2U0Mm9nTXNJcUd6QjQ1UWQvckpVaEsrWmY2N2JQME50K0hEc3YweTlKakc4enFsMFpUVktoZkVTczFwQ0JQZnlEbWVzUFQ0WTdwdVVaZFBtUzFVK2pwZXhxeVB6UzllZFFOMlVmR3ZiQkd3NTBaVll6cGx6aVV4bkJSRklxSWNOUXY2VmxCbFUvZUhYd0ZMbkZudHpuSElCekJ3cmZWZFBnZmlsbTFnUjlvMVBIU0M5eHJnaDJxdng3VlY0VDFSN2s2U1Z0dVZqMXFjRTR2Zll0UTdDUHJUbDR1V1ZGMnkvbStqbFN6TnlJajB0VlRObmd1cnBvNHlPeWhMN2tEOXF0UGVVbjkrckUxbTlOM25qdWF3d2d0N2JnenZrNEhUZUU1WGorbzFqSnZQYXgrOG1OaVlqKzJadlB1MUNNWGNnZ2haV01xeDllNVQxdDBrT0dIN1BBbG5US1MzMlIxSHAwYmh2cWxmUDlBTys3RkQzWUZYNEV2N3Q2L2VsN3psbUc1SEJtQ2ROcjFkcFpGOWhkcEt4b3Zjdyt1aUJBTXRoL1hXeDNCQktLR1FJVnVXWi80cCtyVyt4YUdCaGxLSHI2dnJIYlpZSCtSVWxwMnZHU0k2LytpbmlyS3Npd3JtaWR3RDJuWXdkVmMwZEhBc2l6TE9xYVBKd2dOYitrTm82RU1SeWltOWpDR0l1MjRGZjY5ZkxDV3VWaU5mbCtkaHZFVERCeXFJMW5pZjBoVXpsRjVoZlBGMHdmNG9xaXMxMXVFWllJUzFGZTkyL09CdnR3V2VQM3p1ZEE4ZkYveGFRUXhzNmJCbVlmTlczV1RkWnpHUWlWSmtxaFc4MWZwY0ZYOVI2dGYxOUhBa2lSSjJvM3ZJMi9LOWp4cDBVR1dqbkNNSWtYSWxpOTVWOTcvTTFqTGZIblB2T0g5WjZYRC9BazhpUStWdFVxL1BLSVlwTzE1SjN4MTR0K3o3WVRlSW16TTRQZFJIZFM3eFVYNnBnKy9DSVlINkxRbjJSMWpUQ2ZoSFdQWEYvN2lBUzIvR21mWEdVNUtHN3RPVXp3djh2c2ZGWTVScE1nWlhnVFJsQTBzZUV1ZGsvTHorUDkrQUFVTFBGMGJ1aTNTTDdKS3NDVkdHdXJiUVR4YWNEYlhYTjI3cTd4TCtOZUdxSHVvYjFEMFpMWjFiMUE4UUdwUE1JODNWNXBPNHV5OTl2UkFFejdXOUxPc3g0N1kwK0tQSExUdFlYNGtPSUJOZWpvc082Q2ZPV0dZcHdUMytWdFpleGNON1RMd3QwdFFrTUJTclh1aVZmb2xOc0I4eDREdlJQWEhGemRtUVZIMVk0Uzh1aVlRNTNpQzRma3htMGFwT1FQTUo3eS9sUjJGMnoxQzQ2Yld6UGFLSFMwemNvbU40L3JSb3ZneUNlSFlBWjJaNmZQUHFTdTh3Vjd5UzF0bXZkVHZheHh6R1ZnNnR5OTJuWDRKdWh5MTN1aWdJSWcySGVWci9WbnF5TDlqYzRiK3lnZ3NLQzFSN3ZWTUlDby9CTVhqbzh3bVRUdjBzaG4zd3p4VzlyYSt3bW1QWE5Hc24vVnNFTEJSYnlzMlBzNHZsdk92T2Q1eWhtTUh0TUdubC9FM29SRDEvZEt1YjRjOU9XNGZBWUVVc0VTTjlwZHFyOGhFNTZnazl2Znh4OHFDNWE5NUJnWmd1WlA1MXdhclR5RCtycU5yMm5vOEtJTDArdEl2YS9LeDRpaXdlU010bDY5MktkcC92S09YNVZveit4MWJReHJsaXVZd3VqUUt4LzducjZrK0kyTm5oMFRoUFFlWGp1Nys0aXFvU09CbzNMR1lOZk9IaEp3VEJKU21iL2xZZjI0bDZPc052UlNpQ1VUMTdaQzViMmpQNlFOdktENXNIVHZjc2kwNENrd1phN0dBSFc2bmEvRnBYaytMQld6Vzh6YWZaN2hlNEhWQ2g0ZWxBYmJHeHhubVA2V0hTdW5acFczVC8vUGs0a3dDekhOMnplejN4azVZcXM4LzZySGFCWHUxcHZ5WVBlcEp4UW8yc0NpREM4K0kvRzVkYkhlaXVvZnJJL1hPdTVubWpRZHl2SUhTTmJkK0E0U3ZnOFBjVzh6dS84cTN6TVZaSDlYU216cGZ0N0syaDVQME5ubEgyY3I4eDJzNU9zejQvaSsxZDBSdUZvNmRWcWt2QzlmMFVScFNWWWlxMFhseU9uWmptV1ZoMXhvVllvcEZWMncwN0tDZTI5NHFaWlYrMGRHaUtGS0Z1dnc0VWFHTTJSZVRCUGtYVSs5dHQydHRzNTlkUWFKZlBzb1JzZGthL1hMT05xOWZ4UEdpZFpWTlRkTGY1clhUck10L1JCRml1MzY1UkllS0hDd1NodnBGK3hTcTUvYWtVS3VFVkxyRnNEVlFJRk84ZjhlMVVZc3pydXR2MnU4N2VyOUY4NGVFdlhWYzFKUGR1SW01cGVXN3E5aEN3U3RXUy9WMmViSFdqT1o2Z3VPUVNqczN5WGhmT21KK0xsS2VVTmNxUC9hZDl4cndYTi9SemlvUE1UYnc3U3o3TzBMUDA0SkhXbVZBR09vWFc3dnh4ajk5ZGlUVUtxR2NYajFwd0JOZll4clJPTzlNMkh2dDFmZW1mLzFZRjgySFo5MzJpTXNpL1NKWm9vT2Zucm5odkJGSkVQc3diYit4QW16a2YvMTBwR3E4WGZhcFJqMVExdDBNYjlTWlBsYWtzcjM5TVV0S003MU5pcEhiVW1wL1lrbjJSK3BQenZYSGtDSjFodURpK0hDTUluV2lVUFRxN2JtaFZ3dDJlZitpc1VQbW5TREFFRE5uWHpkb09mM04wME0yYWJ5MWhXU1ZmcEU1NjdWSGthb3NDSU81d09BYjdKM0R2OVpLL2VNL3FsSDBWNXdJRXk4Tk1hc21XSkhLL21yakxPZ2VYbmorbExFN1R6ODN5QUlyOVp2NjIvd1RFSUlORVVXUmVqcTBGb1kwY2VXWEcxcDJZMnFJVm1UWGw2UDdqOXNETFRMQWhxazNqazczVE96NXZMWVhvWElKeS9UTEl3bzcxKzU2d1dvaitJaS9OMXFBMllKdXZiMTY1NkV4N01SYzc4MGdYMFI1ODZnVjJWeDlwZGRSa3lYWlVmOER3NDdybmttM201MlBVbDdvY2RwZmorK2M2Qk42SXpZTSs2NXR1Ni8vOS9LVG9WcVQ3RU5MWDMvMDZlOHhqYWlYZlcvdktEUTg5T3lmMHJTWHBnNjVxZHNxL1NLckJFZFowYUh1QXY5eUNxSzlwVzgybXY5T3dRUmlUOVVhS3RxQ3pocUlEUkthbk9scGlkRWhmOXB5aHBtRWxLR05UVmsvQjZxUE1GV1A1ZFVtWi90dlpQR2h3QUNUWGdwREErelMwdXYvdlM0bmhDdHo5WS81cncyWW1RNUowalhwTU12M3dzL0pUN3YxMXVDVDBQVldhL3dQQ1NHa3RlaWtpb0lPV1BHaTgzV05ONFhnR0VwWmZRS1JydFhpOGZLRk1hbHZacjNQemdaZjU2ZFk1RDlQQ0NFUzMvLzloQzRYVEZyMWlPRktMclBBSGEzS05NVm85b2VTM2JxeWVzUFkrY3RFMDBHV2NwVXc3TDdhWDc5TG9uS28xOGNSMys2TnpYQW8xTTQ0d1FuSDVkc3ZWYnY5Y2xlWFZmWVhXUzF3YmFBalN2L3ozNTBGY2p6ZmVQNEN1WmE2bVhKZy9JZnZsV0Q1VXBqTlU0dkt1eGFGS1dZcDFYb1ptOFZiMGZ3K0N5TG1Ibm95MFpnSnFQUzZZNldmN1lFcElnTnNtcHVFSFJuWFRjZHZPQmZxOVpIVGxrMStmdmhONGVObENVdW5DOVlYVHY3YzU2RmZ4ZmNYN1hDTFpmWVhxU3BTeWxmLzdrRmRnbk80RDVzNExiMjRJUGZsRHZXVGtEVU0wMldEWG1BMjJGL3I5TmxmQmthMjFibjJsKzVvRUpFOTlaKzl2cnhaaEZWZmlYU1hmaHNzN1FYOUMwNWp6TnBmWkpCb0RxTkYrUFZmc1Y4WHJPSERqckNvVk5HYTNlWmt3TFRTc20rNXNkcTR1a1Q3QmNJVWp0MnJybDlhM1pBZGMwU2JtUC9lSzEyWG1RcVZ3ZStsVmdtRXA0eTZoYkphdmIwL05GaTBab3BmOU11OTJicjVRMEZuZXN4QU4rTnVza0JYOVZZMHM5YmFTSngrVkUvMnE1b2JFVS96K2hXWmFtNFFGbXE0Q3M2WUttRVRaOStkK01DNGZaQW5OWDVzR0tuZWxtWGJUUldsTWJaWS92eWh4SjFrMFhwQ3JUeFdKQS9QNUtmaUZPd3RZcCtiV0cxbmN3UzVkMWUvWFQwSVBWdHFWRnF0LzBRa1NXTk0zN3lTR3hrWFRPV0U1Rk1NSkphejdyR0VKM1pxL1BHYW9XWGFyN0YyNmk3MXFhbzlWbW44N2JGaHBkdXR6alZ5WGpaL2FLZXh5Ykw3Q2o2QTVCWmg1OExoMlZlZ3ZvZlBoa3UxY2xLWHZ2djB5QTJZSHhTeStiMXRHcHlqTW44WjBrN1FOVGNwY2UzcjRBYU1tNkg1c3hGR2tZckx0NjVQQ0JiTVRVMFpsUkpZT1NzZHBtN1ByNExMWU1tU1pldnRMeDlOVlhTTHBWRWJ5ZTJjcVRXajBXU2RsWjlicVc3NkRLc1JZYy8zNHF6Y2ZZSHFNMTQ1OUE2ajJVdGMrMHZwcmRWMGNxMFFsTzJBSyt6NnNCb0Z6SlNQaW9aVjFZclY2TDc0SW93c0x0czdhQTZLVnFMbGw3eFVQTTN5Ri9kamEzdTlCVWFRTE8rdkVxSFNrY05hODRtdW84ajVhUlFjUjFKSlpnNTZNQytlVDJ4ZE9iZGdQdlJ2RHdOS3orNHk4OEk0bW5zOU45aUtqQkZLSEl5NU5FUzFwODBWTDgxdkRPYkw5WUZlTUZxODJOcXlUQXVsVEkyNFZsQkdDS0ZFT3J1cjhGcC9SSjFpSGg4ZUhwUkpiSzBodzdaZTFMVmlYeXNvSlVTNnNOM0VoRkdKYXMxYkoxUGUwUU9iVi8xKzJjN2pRWjJPS3MyYjNYRW5KL3ZWbTc3YmM5bjRCaithZEt1WFNUZTgySlFRUXRuTzgxb1RxVnJlUzY3L2hGaitRNlNVYlBTU01DTm16ajhuQVQ0MU96ZThLdWVzVnJOcG02b3d0SHl5Yy93UE90eDFTamQrcUtmdkszMCt5NldpMlNkcVB0YWVSS25DbUhpV2kxb1FnWWRiQXlhWVdqT2R2S1lXVUN6ZHBrd0pKYkt2YkJpN0pqZk1yeWRuNnRNd1V1U09oTVQ0SkpwSXl4RkN5Ri9rM0lHejZhbW4vaml0eUg0SWRlRWtSVytQcVJjYlY3WUtLVWNJWVpuay9PbVU5TlJUZjV4bVhtWkR5MURMbmdabFlkZUxPWWY5czJtNzFZcXdxMTVrMmFySjdlc1NVSWgxVTFib0NxdER5elo2ckl1dkMrKzhlWkdpT1lHL2NUaW94SzZaS2JJaSt6bDdTWEpJakJCR0tLTkVrV1U4a01EUWJOVzEzbWRMbC9Sd3JHQlVmUDAyTFc3Rmc3NmVaY04zNm82SlhmU09YczhVL3V1aWdVZWRhRS9nYndJc0dZcml4VE1JQWpMK1hrQkl2UkNXRmJ5NkoyM3owbmJ0eXVGUkYyRE5oTzM2L2JPdWJENjR2bStobzB2S3U0a0REUW9BQ0FRTjQvTC9ZOEdhTUIxUmVFN3QzN29wTTZJOG52VTFscjZ6emxCWXR1emQ2elpFVkw5aGZMQW9FL29GQUFoSTUxNHNmd2RxOXJoRExGd3JxWncvdUhYTlBsY0NIamNoaEpCcDcydzJ1anZtM0o3VjYwdGVGMGxOWG9pVGF3QUFnYUZXL3Q2U0F4WER2S0tSdHoveWZqcmM1bG5XT3liRFhFYTNMaGkxSmJNaDNEY0FBSUdoZ2pldkg5b1dHL1pWZFZWbys5YldtMTIrRGcrNnpYUkRsbm5nMDM5Mm85YkIraGNBSURBNEhzb0w3WDNzMDV4d3I2cHlLVzMvanBORkt0ek1qM3ZiKzR2TXovZGRUZG1lRVp2djA3bnAyN1A0aUFBQUFjRTlMVzhjdmI3NHpWSGZZdFVmbi8vblRXdDlUYTVuVVhBZFI3bk9lU2RlOVN3Tyt3c0FFQmprcEhhRUVFS096UFhjRlBYTlBiMS8xK1lURVRlbEVYYm1qZW43TE5vMnc2N3NYN0V6T3U3aXhDL1BFT3ovQWdBRXFGT3pPMkJNc09GSlNmOTlRWnQ3NzducG52VDZPUXN0UE9HTnBjOWYxL0RQUFg4eTZCY0FJRURrM0h4VnpqMXhZdnMzdGJxMmk3cVpLcTI4dVdDL3RRRXV2WWNPRVVJSTlBc0FFS2pPL0thc2RmYmV3enUrYU5VNjhhYXA4T2JwMzU0bWRrVTBCUUNBUU9yWHpiYU5KM3Yvb1UyTG1yVzUrNmFvTFB0d3dhWXNBdjBDQUlRVkhuYXpia0QxSHNuWXVPRHV6bTNDMzMvdXQ1bXJNaG1CZmdFQXdndmxadlBmS0dpV1hOcTVkMlhOaGgycmgzVXRkODVadHQ5cjY0bElBQUFRMEw3OEpqVS9EeDNmc2JQRC9TWENkM3l5WlBiL01nbUJmZ0VBSUYvaFJsYjZwWDJMNno4Y3BxNGNxejlidjE4aDBDOEFBQWhIenB6WjhlTzhCcDN2RDcrYS9mN1JtbU5lKzA5VUJ3QUFFQ2pyOCtvZkJ6WXZhdEtzU2xqVmFzTjNLM2Y0WVhzRTlBc0FBQUtKNTQvVVZZa3Q3NjBkTmhYYXMzalJ3VXYreUFqNkJRREErbGRneVVwTDIvVkR2WWIzbFF5SHl1eGQ4dk8rVS83SkN2b0ZBQUFCSnpOenk4STVqWnNtaDNvOTF2L3cyNkVML3NvTStnVUFBQ1FvWWlOdVdWaTdidE82SVZ5SGxkK3ZPbmpaZjlsQnZ3QUFJRGc0ZTNiL0wzTnJONjFmTXlSTGYzTFJpbjBaVi95WkkvUUxBQkFnS0pxZ2tCSDIxMTkvTEx1dDVuME5RdTZZc0YyL3J0aHl5czk1UXI4QUFDQ1lKQ3dqWThlcStGci9xaHNmT21VK3RYSEY3Nm5udlFUNkJRQUFOelZYVTFMV2ZuZmJIWTBhaEVab2poM0xWdS9QQ01ScE9OQXZBQUFJUGdrN2NHRE5WMlhpR3pTcldUcTRDN3IxbDNVSC9yd2FtTHloWHdBQUV0RGxMMndBODQwbk0zUHZ1b1VWcXRhNis4NWdMZUttOVZ2MnBwOFBXUGJRTHdBQXZEaUNGSGIrL040TnQxU3VYclZSOWFpZ0s5ek8zVnUycEo4SzVDbmEwQzhBQUFoZXZCY3ZwcXdzVnJGOGxicTMzeDRUTktYSytkL21YVHN5VDhtQkxRWDBDd0FBZ2x6RHpwL2ZzK2FiTXVXUzdxd1dIM2lYRG5uM2xqLzJwcDI2NmdsNFNhQmZBQUFROUNqWjJabDdOc1RHbGtwTXZMMTZWVWZBeXJGdis5N1UxT1Buc29LaVVhQmZBQUFRR21TZk9FRitMeEpkdW54U3JScHgvdmRMUExSdHo3N1VreGR6dk1IU0h0QXZBQUFJSFhKeXpxY1RWM1IwYlBscWxSTVNxdmpKKytYWTRkMEg5aC8vNjFKdVVMVUY5QXNBQUVJTXo2bFR4TG1pV01uWVcyNjdMZjYyY25GMlpuWHNTTXJ4OUxRejV5NWx5Y0hXRE5BdkFBQ0IvendKUmNmRUU0UVVLVnE4WkhUWk11WGpFc3FWTG1GeERpZlNNekl5VG1hZU9YczVXdzdLSm9CK0FRQkF5SktWZFpvUTRvcUlMQkZWOUpaeXQ1YXJWRDYyVkRHVGFWNDlmZUw0eWFOSC9qcDc3a3FXMXh2RTI4dWhYd0FBRU9KNFBGZk9FRUtjN3FKRlN4UXRGbDJ5VEV4TXFWTFJSWXNWTGFvOWlVdVhMMTg4ZlNIendxbXo1ODVmdW5UMWNrN3dWeHY2QlFBQTRZSFhlNFVRSXJrY0VlNkl5Q0t1cUNMdW9sRlJ4WXBHUlJhTEt1S0tqSXB3T1IxVW9oSWhqREZaOW5nOVY2OW01VjY5ZkRYNzhwVkxWNjlldlpLZG01MmI3ZkY2NVJDcEwvUUxBQURDQ1NXSC9CMVBsem9reWVGME9wd3V5ZWx3U0pKRUpFSUpJMFJSaUt3b1hxOHNlN3hlV1ZHOFNnaldGUG9GQUFEaEN2T0djKzBrUEdBQUFBRFFMd0FBQUFENkJRQUFBRUMvQUFBRSs1Y0I5QXNBQUFDQWZnRUFBQURRTHdBQUFOQXZBQUFBQVBvRkFBQUFRTDhBQUFCQXZ3QUFnTUIvSGtDL0FBQkFJd3hOQUtCZkFBQUFvRjhBQUFBQTlBc0FBQUNBZmdFQUFJQitvUWtBQUFCQXZ3QUFBQURvRndBQUFBRDlBZ0FBQVAwQ0FBQ0M3Y3NBK2dVQUFBQkF2d0FBQUVDL0FBQUFBT2dYQUFBQUFQMENBQUFBL1FJQUFBQ2dYd0FBQUFEMEN3QUFBSUIrQVFBQWdINEJBQUFBMEM4QUFBQUErZ1VBQUFENkJRQUFCUEY3QWZRTEFBQUlSUk1BNkJjQUFBRG9Gd0FBd0E0RDBDOEFBQUFBK2dVQUFBQkF2d0FBQUVDL0FBREFHQlFPOUFENkJRQUFBUG9GQUFBQVFMOEFBQUFBNkJjQUFBQUEvUUlBRVBodkFPZ1hBQUFReE84RjBDOEFBUFFMQU9nWEFDQVk5UXNDQnFCZkFJQVFSRVlUQU9nWEFDQ1VVUEwxQy9ZWGdINEJBRWpvVFJ3cWFBa0EvUUlBaEJJWEZVSUlZVWZSRW9EZzVEZ0FRQ2lObnQwS0pVeGkyV2dLQUFBQUFBQUFBQUFBQUFBQUFKYnlmMk5QQVQ3OG13c01BQUFBQUVsRlRrU3VRbUNDIi8+DQogICAgICA8L2c+DQogICAgPC9tYXNrPg0KICA8L2RlZnM+DQogIDxyZWN0IHdpZHRoPSIxNzI3IiBoZWlnaHQ9IjMyNiIgZmlsbD0iIzE2MTEyOCIgbWFzaz0idXJsKCNydmMtbWFzaykiLz4NCjwvc3ZnPg0K" alt="Ravencor">
+    </a>
+
+    <div class="rail-foot">
+      <span class="rail-rule" aria-hidden="true"></span>
+      <p class="rail-cue">Start a conversation</p>
+      <p class="rail-mail-wrap">
+        <a class="rail-mail" href="mailto:hello@ravencor.com">hello@ravencor.com</a>
+      </p>
+    </div>
+  </aside>
+
+  <div class="main">
+
+    <header class="topbar">
+      <p class="bar-strap">Agentic AI for advanced engineering</p>
+      <a class="bar-link" href="#">LinkedIn</a>
+    </header>
+
+    <section class="hero">
+
+      <div class="hero-copy">
+        <svg class="hero-motif" viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice"
+             aria-hidden="true" focusable="false">
+          <g fill="none" stroke="#F7F3EC" stroke-width="1" opacity=".055">
+            <path d="M-20 120 H620"/>
+            <path d="M-20 198 H620"/>
+            <path d="M-20 276 H620"/>
+            <path d="M-20 354 H620"/>
+            <path d="M-20 432 H620"/>
+            <path d="M-20 510 H620"/>
+            <path d="M-20 588 H620"/>
+            <path d="M-20 666 H620"/>
+            <path d="M-20 744 H620"/>
+            <path d="M40 -20 V820"/>
+            <path d="M112 -20 V820"/>
+            <path d="M184 -20 V820"/>
+            <path d="M256 -20 V820"/>
+            <path d="M328 -20 V820"/>
+            <path d="M400 -20 V820"/>
+            <path d="M472 -20 V820"/>
+            <path d="M544 -20 V820"/>
+            <path d="M616 -20 V820"/>
+          </g>
+          <circle cx="400" cy="588" r="86" fill="none" stroke="#CFEF1C"
+                  stroke-width="1.4" opacity=".13"/>
+          <circle cx="400" cy="588" r="5" fill="#CFEF1C" opacity=".22"/>
+        </svg>
+
+        <span class="hero-rule" aria-hidden="true"></span>
+      <h1 class="hero-title">The AI tools our <br>engineers needed.</h1>
+        <p class="hero-lede">Ravencor makes agentic AI for advanced-manufacturing and
+          engineering businesses. It started because our own engineers could not
+          find a tool that reasoned the way they work - so we built one, then two
+          more.</p>
+        <ul class="proof">
+          <li>Every answer sourced and traceable</li>
+          <li>White-labelled to your own data</li>
+          <li>Built in an AS9100 environment</li>
+        </ul>
+      </div>
+
+      <div class="cards">
+
+        <article class="card" tabindex="0">
+          <!-- plate: grain structure, with a reading taken at every node -->
+          <svg class="card-plate" viewBox="0 0 320 760" preserveAspectRatio="xMidYMid slice"
+               aria-hidden="true" focusable="false">
+            <defs>
+              <radialGradient id="groundA" cx="0.5" cy="0.42" r="0.82">
+                <stop offset="0" stop-color="#2E2B3C"/><stop offset="1" stop-color="#15131E"/>
+              </radialGradient>
+              <radialGradient id="glowA" cx="0.5" cy="0.5" r="0.5">
+                <stop offset="0" stop-color="#EDECF4" stop-opacity=".5"/>
+                <stop offset="1" stop-color="#EDECF4" stop-opacity="0"/>
+              </radialGradient>
+              <filter id="grainA">
+                <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="7"/>
+                <feColorMatrix type="saturate" values="0"/>
+              </filter>
+            </defs>
+
+            <rect width="320" height="760" fill="url(#groundA)"/>
+
+            <!-- the grain -->
+            <g fill="none" stroke="#CFCBDE" stroke-width="1.1"><path d="M-29 -50 L31 -43" opacity="0.50"/><path d="M-29 -50 L-57 11" opacity="0.50"/><path d="M-29 -50 L-13 -6" opacity="0.50"/><path d="M31 -43 L75 -48" opacity="0.50"/><path d="M31 -43 L-13 -6" opacity="0.50"/><path d="M31 -43 L57 7" opacity="0.50"/><path d="M75 -48 L111 -55" opacity="0.24"/><path d="M75 -48 L57 7" opacity="0.24"/><path d="M75 -48 L80 12" opacity="0.24"/><path d="M111 -55 L156 -50" opacity="0.28"/><path d="M111 -55 L80 12" opacity="0.28"/><path d="M111 -55 L140 1" opacity="0.28"/><path d="M156 -50 L199 -65" opacity="0.51"/><path d="M156 -50 L140 1" opacity="0.51"/><path d="M156 -50 L181 -9" opacity="0.51"/><path d="M199 -65 L249 -59" opacity="0.50"/><path d="M199 -65 L181 -9" opacity="0.50"/><path d="M199 -65 L229 -7" opacity="0.50"/><path d="M249 -59 L290 -44" opacity="0.30"/><path d="M249 -59 L229 -7" opacity="0.30"/><path d="M249 -59 L279 2" opacity="0.30"/><path d="M290 -44 L336 -50" opacity="0.25"/><path d="M290 -44 L279 2" opacity="0.25"/><path d="M290 -44 L313 -9" opacity="0.25"/><path d="M-57 11 L-13 -6" opacity="0.16"/><path d="M-57 11 L-29 51" opacity="0.16"/><path d="M-13 -6 L57 7" opacity="0.25"/><path d="M-13 -6 L15 47" opacity="0.25"/><path d="M-13 -6 L-29 51" opacity="0.25"/><path d="M57 7 L80 12" opacity="0.50"/><path d="M57 7 L75 47" opacity="0.50"/><path d="M57 7 L15 47" opacity="0.50"/><path d="M80 12 L140 1" opacity="0.43"/><path d="M80 12 L117 58" opacity="0.43"/><path d="M80 12 L75 47" opacity="0.43"/><path d="M140 1 L181 -9" opacity="0.36"/><path d="M140 1 L160 50" opacity="0.36"/><path d="M140 1 L117 58" opacity="0.36"/><path d="M181 -9 L229 -7" opacity="0.39"/><path d="M181 -9 L201 59" opacity="0.39"/><path d="M181 -9 L160 50" opacity="0.39"/><path d="M229 -7 L279 2" opacity="0.41"/><path d="M229 -7 L261 54" opacity="0.41"/><path d="M229 -7 L201 59" opacity="0.41"/><path d="M279 2 L313 -9" opacity="0.16"/><path d="M279 2 L306 42" opacity="0.16"/><path d="M279 2 L261 54" opacity="0.16"/><path d="M-29 51 L15 47" opacity="0.49"/><path d="M-29 51 L-41 100" opacity="0.49"/><path d="M-29 51 L-12 98" opacity="0.49"/><path d="M15 47 L75 47" opacity="0.37"/><path d="M15 47 L-12 98" opacity="0.37"/><path d="M15 47 L35 96" opacity="0.37"/><path d="M75 47 L117 58" opacity="0.50"/><path d="M75 47 L35 96" opacity="0.50"/><path d="M75 47 L88 95" opacity="0.50"/><path d="M117 58 L160 50" opacity="0.20"/><path d="M117 58 L88 95" opacity="0.20"/><path d="M117 58 L134 107" opacity="0.20"/><path d="M160 50 L201 59" opacity="0.45"/><path d="M160 50 L134 107" opacity="0.45"/><path d="M160 50 L195 118" opacity="0.45"/><path d="M201 59 L261 54" opacity="0.19"/><path d="M201 59 L195 118" opacity="0.19"/><path d="M201 59 L231 102" opacity="0.19"/><path d="M261 54 L306 42" opacity="0.42"/><path d="M261 54 L231 102" opacity="0.42"/><path d="M261 54 L278 116" opacity="0.42"/><path d="M306 42 L345 63" opacity="0.39"/><path d="M306 42 L278 116" opacity="0.39"/><path d="M306 42 L324 119" opacity="0.39"/><path d="M-41 100 L-12 98" opacity="0.31"/><path d="M-41 100 L-16 172" opacity="0.31"/><path d="M-12 98 L35 96" opacity="0.25"/><path d="M-12 98 L17 161" opacity="0.25"/><path d="M-12 98 L-16 172" opacity="0.25"/><path d="M35 96 L88 95" opacity="0.47"/><path d="M35 96 L67 168" opacity="0.47"/><path d="M35 96 L17 161" opacity="0.47"/><path d="M88 95 L134 107" opacity="0.29"/><path d="M88 95 L110 158" opacity="0.29"/><path d="M88 95 L67 168" opacity="0.29"/><path d="M134 107 L195 118" opacity="0.28"/><path d="M134 107 L171 158" opacity="0.28"/><path d="M134 107 L110 158" opacity="0.28"/><path d="M195 118 L231 102" opacity="0.19"/><path d="M195 118 L210 168" opacity="0.19"/><path d="M195 118 L171 158" opacity="0.19"/><path d="M231 102 L278 116" opacity="0.29"/><path d="M231 102 L264 172" opacity="0.29"/><path d="M231 102 L210 168" opacity="0.29"/><path d="M278 116 L324 119" opacity="0.36"/><path d="M278 116 L304 152" opacity="0.36"/><path d="M278 116 L264 172" opacity="0.36"/><path d="M-16 172 L17 161" opacity="0.20"/><path d="M-16 172 L-58 214" opacity="0.20"/><path d="M-16 172 L-8 213" opacity="0.20"/><path d="M17 161 L67 168" opacity="0.43"/><path d="M17 161 L-8 213" opacity="0.43"/><path d="M17 161 L54 219" opacity="0.43"/><path d="M67 168 L110 158" opacity="0.50"/><path d="M67 168 L54 219" opacity="0.50"/><path d="M67 168 L93 208" opacity="0.50"/><path d="M110 158 L171 158" opacity="0.27"/><path d="M110 158 L93 208" opacity="0.27"/><path d="M110 158 L126 217" opacity="0.27"/><path d="M171 158 L210 168" opacity="0.35"/><path d="M171 158 L126 217" opacity="0.35"/><path d="M171 158 L174 219" opacity="0.35"/><path d="M210 168 L264 172" opacity="0.44"/><path d="M210 168 L174 219" opacity="0.44"/><path d="M210 168 L224 211" opacity="0.44"/><path d="M264 172 L304 152" opacity="0.50"/><path d="M264 172 L224 211" opacity="0.50"/><path d="M264 172 L288 206" opacity="0.50"/><path d="M304 152 L335 164" opacity="0.50"/><path d="M304 152 L288 206" opacity="0.50"/><path d="M304 152 L320 219" opacity="0.50"/><path d="M-58 214 L-8 213" opacity="0.30"/><path d="M-58 214 L-33 259" opacity="0.30"/><path d="M-8 213 L54 219" opacity="0.17"/><path d="M-8 213 L11 269" opacity="0.17"/><path d="M-8 213 L-33 259" opacity="0.17"/><path d="M54 219 L93 208" opacity="0.34"/><path d="M54 219 L60 274" opacity="0.34"/><path d="M54 219 L11 269" opacity="0.34"/><path d="M93 208 L126 217" opacity="0.48"/><path d="M93 208 L105 276" opacity="0.48"/><path d="M93 208 L60 274" opacity="0.48"/><path d="M126 217 L174 219" opacity="0.32"/><path d="M126 217 L169 270" opacity="0.32"/><path d="M126 217 L105 276" opacity="0.32"/><path d="M174 219 L224 211" opacity="0.25"/><path d="M174 219 L199 269" opacity="0.25"/><path d="M174 219 L169 270" opacity="0.25"/><path d="M224 211 L288 206" opacity="0.45"/><path d="M224 211 L245 280" opacity="0.45"/><path d="M224 211 L199 269" opacity="0.45"/><path d="M288 206 L320 219" opacity="0.46"/><path d="M288 206 L304 282" opacity="0.46"/><path d="M288 206 L245 280" opacity="0.46"/><path d="M-33 259 L11 269" opacity="0.21"/><path d="M-33 259 L-34 333" opacity="0.21"/><path d="M-33 259 L12 331" opacity="0.21"/><path d="M11 269 L60 274" opacity="0.18"/><path d="M11 269 L12 331" opacity="0.18"/><path d="M11 269 L54 318" opacity="0.18"/><path d="M60 274 L105 276" opacity="0.25"/><path d="M60 274 L54 318" opacity="0.25"/><path d="M60 274 L80 315" opacity="0.25"/><path d="M105 276 L169 270" opacity="0.36"/><path d="M105 276 L80 315" opacity="0.36"/><path d="M105 276 L126 336" opacity="0.36"/><path d="M169 270 L199 269" opacity="0.22"/><path d="M169 270 L126 336" opacity="0.22"/><path d="M169 270 L192 319" opacity="0.22"/><path d="M199 269 L245 280" opacity="0.30"/><path d="M199 269 L192 319" opacity="0.30"/><path d="M199 269 L219 316" opacity="0.30"/><path d="M245 280 L304 282" opacity="0.25"/><path d="M245 280 L219 316" opacity="0.25"/><path d="M245 280 L270 320" opacity="0.25"/><path d="M304 282 L356 274" opacity="0.44"/><path d="M304 282 L270 320" opacity="0.44"/><path d="M304 282 L313 323" opacity="0.44"/><path d="M-34 333 L12 331" opacity="0.43"/><path d="M-34 333 L-35 368" opacity="0.43"/><path d="M12 331 L54 318" opacity="0.41"/><path d="M12 331 L13 367" opacity="0.41"/><path d="M12 331 L-35 368" opacity="0.41"/><path d="M54 318 L80 315" opacity="0.37"/><path d="M54 318 L59 367" opacity="0.37"/><path d="M54 318 L13 367" opacity="0.37"/><path d="M80 315 L126 336" opacity="0.22"/><path d="M80 315 L126 366" opacity="0.22"/><path d="M80 315 L59 367" opacity="0.22"/><path d="M126 336 L192 319" opacity="0.50"/><path d="M126 336 L162 390" opacity="0.50"/><path d="M126 336 L126 366" opacity="0.50"/><path d="M192 319 L219 316" opacity="0.34"/><path d="M192 319 L215 383" opacity="0.34"/><path d="M192 319 L162 390" opacity="0.34"/><path d="M219 316 L270 320" opacity="0.39"/><path d="M219 316 L250 389" opacity="0.39"/><path d="M219 316 L215 383" opacity="0.39"/><path d="M270 320 L313 323" opacity="0.23"/><path d="M270 320 L305 366" opacity="0.23"/><path d="M270 320 L250 389" opacity="0.23"/><path d="M-35 368 L13 367" opacity="0.23"/><path d="M-35 368 L-33 423" opacity="0.23"/><path d="M-35 368 L-4 431" opacity="0.23"/><path d="M13 367 L59 367" opacity="0.28"/><path d="M13 367 L-4 431" opacity="0.28"/><path d="M13 367 L58 435" opacity="0.28"/><path d="M59 367 L126 366" opacity="0.18"/><path d="M59 367 L58 435" opacity="0.18"/><path d="M59 367 L84 440" opacity="0.18"/><path d="M126 366 L162 390" opacity="0.35"/><path d="M126 366 L84 440" opacity="0.35"/><path d="M126 366 L131 420" opacity="0.35"/><path d="M162 390 L215 383" opacity="0.49"/><path d="M162 390 L131 420" opacity="0.49"/><path d="M162 390 L171 433" opacity="0.49"/><path d="M215 383 L250 389" opacity="0.49"/><path d="M215 383 L171 433" opacity="0.49"/><path d="M215 383 L219 420" opacity="0.49"/><path d="M250 389 L305 366" opacity="0.51"/><path d="M250 389 L219 420" opacity="0.51"/><path d="M250 389 L278 433" opacity="0.51"/><path d="M305 366 L333 381" opacity="0.20"/><path d="M305 366 L278 433" opacity="0.20"/><path d="M305 366 L332 440" opacity="0.20"/><path d="M-33 423 L-4 431" opacity="0.45"/><path d="M-33 423 L-12 477" opacity="0.45"/><path d="M-4 431 L58 435" opacity="0.26"/><path d="M-4 431 L34 497" opacity="0.26"/><path d="M-4 431 L-12 477" opacity="0.26"/><path d="M58 435 L84 440" opacity="0.45"/><path d="M58 435 L63 479" opacity="0.45"/><path d="M58 435 L34 497" opacity="0.45"/><path d="M84 440 L131 420" opacity="0.30"/><path d="M84 440 L113 482" opacity="0.30"/><path d="M84 440 L63 479" opacity="0.30"/><path d="M131 420 L171 433" opacity="0.37"/><path d="M131 420 L161 474" opacity="0.37"/><path d="M131 420 L113 482" opacity="0.37"/><path d="M171 433 L219 420" opacity="0.49"/><path d="M171 433 L197 491" opacity="0.49"/><path d="M171 433 L161 474" opacity="0.49"/><path d="M219 420 L278 433" opacity="0.21"/><path d="M219 420 L255 486" opacity="0.21"/><path d="M219 420 L197 491" opacity="0.21"/><path d="M278 433 L332 440" opacity="0.16"/><path d="M278 433 L294 481" opacity="0.16"/><path d="M278 433 L255 486" opacity="0.16"/><path d="M-12 477 L34 497" opacity="0.45"/><path d="M-12 477 L-40 551" opacity="0.45"/><path d="M-12 477 L6 532" opacity="0.45"/><path d="M34 497 L63 479" opacity="0.27"/><path d="M34 497 L6 532" opacity="0.27"/><path d="M34 497 L53 530" opacity="0.27"/><path d="M63 479 L113 482" opacity="0.17"/><path d="M63 479 L53 530" opacity="0.17"/><path d="M63 479 L105 548" opacity="0.17"/><path d="M113 482 L161 474" opacity="0.49"/><path d="M113 482 L105 548" opacity="0.49"/><path d="M113 482 L146 533" opacity="0.49"/><path d="M161 474 L197 491" opacity="0.44"/><path d="M161 474 L146 533" opacity="0.44"/><path d="M161 474 L178 545" opacity="0.44"/><path d="M197 491 L255 486" opacity="0.20"/><path d="M197 491 L178 545" opacity="0.20"/><path d="M197 491 L224 534" opacity="0.20"/><path d="M255 486 L294 481" opacity="0.17"/><path d="M255 486 L224 534" opacity="0.17"/><path d="M255 486 L283 539" opacity="0.17"/><path d="M294 481 L346 481" opacity="0.41"/><path d="M294 481 L283 539" opacity="0.41"/><path d="M294 481 L321 545" opacity="0.41"/><path d="M-40 551 L6 532" opacity="0.30"/><path d="M-40 551 L-34 582" opacity="0.30"/><path d="M6 532 L53 530" opacity="0.46"/><path d="M6 532 L30 590" opacity="0.46"/><path d="M6 532 L-34 582" opacity="0.46"/><path d="M53 530 L105 548" opacity="0.34"/><path d="M53 530 L56 597" opacity="0.34"/><path d="M53 530 L30 590" opacity="0.34"/><path d="M105 548 L146 533" opacity="0.36"/><path d="M105 548 L108 604" opacity="0.36"/><path d="M105 548 L56 597" opacity="0.36"/><path d="M146 533 L178 545" opacity="0.24"/><path d="M146 533 L167 595" opacity="0.24"/><path d="M146 533 L108 604" opacity="0.24"/><path d="M178 545 L224 534" opacity="0.20"/><path d="M178 545 L216 583" opacity="0.20"/><path d="M178 545 L167 595" opacity="0.20"/><path d="M224 534 L283 539" opacity="0.15"/><path d="M224 534 L266 596" opacity="0.15"/><path d="M224 534 L216 583" opacity="0.15"/><path d="M283 539 L321 545" opacity="0.33"/><path d="M283 539 L300 591" opacity="0.33"/><path d="M283 539 L266 596" opacity="0.33"/><path d="M-34 582 L30 590" opacity="0.32"/><path d="M-34 582 L-44 659" opacity="0.32"/><path d="M-34 582 L-1 653" opacity="0.32"/><path d="M30 590 L56 597" opacity="0.27"/><path d="M30 590 L-1 653" opacity="0.27"/><path d="M30 590 L40 653" opacity="0.27"/><path d="M56 597 L108 604" opacity="0.51"/><path d="M56 597 L40 653" opacity="0.51"/><path d="M56 597 L93 648" opacity="0.51"/><path d="M108 604 L167 595" opacity="0.33"/><path d="M108 604 L93 648" opacity="0.33"/><path d="M108 604 L151 653" opacity="0.33"/><path d="M167 595 L216 583" opacity="0.30"/><path d="M167 595 L151 653" opacity="0.30"/><path d="M167 595 L176 659" opacity="0.30"/><path d="M216 583 L266 596" opacity="0.32"/><path d="M216 583 L176 659" opacity="0.32"/><path d="M216 583 L224 640" opacity="0.32"/><path d="M266 596 L300 591" opacity="0.39"/><path d="M266 596 L224 640" opacity="0.39"/><path d="M266 596 L270 655" opacity="0.39"/><path d="M300 591 L349 595" opacity="0.36"/><path d="M300 591 L270 655" opacity="0.36"/><path d="M300 591 L310 654" opacity="0.36"/><path d="M-44 659 L-1 653" opacity="0.29"/><path d="M-44 659 L-27 707" opacity="0.29"/><path d="M-1 653 L40 653" opacity="0.20"/><path d="M-1 653 L17 703" opacity="0.20"/><path d="M-1 653 L-27 707" opacity="0.20"/><path d="M40 653 L93 648" opacity="0.15"/><path d="M40 653 L73 698" opacity="0.15"/><path d="M40 653 L17 703" opacity="0.15"/><path d="M93 648 L151 653" opacity="0.27"/><path d="M93 648 L127 695" opacity="0.27"/><path d="M93 648 L73 698" opacity="0.27"/><path d="M151 653 L176 659" opacity="0.43"/><path d="M151 653 L161 703" opacity="0.43"/><path d="M151 653 L127 695" opacity="0.43"/><path d="M176 659 L224 640" opacity="0.26"/><path d="M176 659 L204 705" opacity="0.26"/><path d="M176 659 L161 703" opacity="0.26"/><path d="M224 640 L270 655" opacity="0.50"/><path d="M224 640 L252 711" opacity="0.50"/><path d="M224 640 L204 705" opacity="0.50"/><path d="M270 655 L310 654" opacity="0.21"/><path d="M270 655 L292 701" opacity="0.21"/><path d="M270 655 L252 711" opacity="0.21"/><path d="M-27 707 L17 703" opacity="0.25"/><path d="M-27 707 L-43 760" opacity="0.25"/><path d="M-27 707 L-0 758" opacity="0.25"/><path d="M17 703 L73 698" opacity="0.40"/><path d="M17 703 L-0 758" opacity="0.40"/><path d="M17 703 L46 766" opacity="0.40"/><path d="M73 698 L127 695" opacity="0.25"/><path d="M73 698 L46 766" opacity="0.25"/><path d="M73 698 L102 745" opacity="0.25"/><path d="M127 695 L161 703" opacity="0.26"/><path d="M127 695 L102 745" opacity="0.26"/><path d="M127 695 L144 748" opacity="0.26"/><path d="M161 703 L204 705" opacity="0.15"/><path d="M161 703 L144 748" opacity="0.15"/><path d="M161 703 L187 755" opacity="0.15"/><path d="M204 705 L252 711" opacity="0.47"/><path d="M204 705 L187 755" opacity="0.47"/><path d="M204 705 L229 743" opacity="0.47"/><path d="M252 711 L292 701" opacity="0.32"/><path d="M252 711 L229 743" opacity="0.32"/><path d="M252 711 L278 758" opacity="0.32"/><path d="M292 701 L335 695" opacity="0.33"/><path d="M292 701 L278 758" opacity="0.33"/><path d="M292 701 L313 754" opacity="0.33"/><path d="M-43 760 L-0 758" opacity="0.35"/><path d="M-43 760 L-27 804" opacity="0.35"/><path d="M-0 758 L46 766" opacity="0.23"/><path d="M-0 758 L26 818" opacity="0.23"/><path d="M-0 758 L-27 804" opacity="0.23"/><path d="M46 766 L102 745" opacity="0.43"/><path d="M46 766 L59 804" opacity="0.43"/><path d="M46 766 L26 818" opacity="0.43"/><path d="M102 745 L144 748" opacity="0.35"/><path d="M102 745 L109 800" opacity="0.35"/><path d="M102 745 L59 804" opacity="0.35"/><path d="M144 748 L187 755" opacity="0.43"/><path d="M144 748 L152 798" opacity="0.43"/><path d="M144 748 L109 800" opacity="0.43"/><path d="M187 755 L229 743" opacity="0.37"/><path d="M187 755 L207 804" opacity="0.37"/><path d="M187 755 L152 798" opacity="0.37"/><path d="M229 743 L278 758" opacity="0.15"/><path d="M229 743 L260 801" opacity="0.15"/><path d="M229 743 L207 804" opacity="0.15"/><path d="M278 758 L313 754" opacity="0.31"/><path d="M278 758 L302 822" opacity="0.31"/><path d="M278 758 L260 801" opacity="0.31"/></g>
+
+            <!-- a value read at each grain junction -->
+            <g fill="#C6C3D6"><circle cx="-12" cy="477" r="4.0" opacity="0.70"/><circle cx="-13" cy="-6" r="3.8" opacity="0.65"/><circle cx="15" cy="47" r="3.7" opacity="0.63"/><circle cx="-12" cy="98" r="3.8" opacity="0.66"/><circle cx="17" cy="161" r="2.2" opacity="0.32"/><circle cx="-8" cy="213" r="3.9" opacity="0.68"/><circle cx="11" cy="269" r="2.1" opacity="0.31"/><circle cx="12" cy="331" r="1.9" opacity="0.27"/><circle cx="13" cy="367" r="4.0" opacity="0.70"/><circle cx="-4" cy="431" r="3.4" opacity="0.58"/><circle cx="34" cy="497" r="2.6" opacity="0.40"/><circle cx="6" cy="532" r="4.0" opacity="0.71"/><circle cx="30" cy="590" r="2.6" opacity="0.41"/><circle cx="-1" cy="653" r="2.9" opacity="0.48"/><circle cx="17" cy="703" r="3.6" opacity="0.62"/><circle cx="-0" cy="758" r="3.6" opacity="0.62"/><circle cx="57" cy="7" r="3.0" opacity="0.48"/><circle cx="75" cy="47" r="3.4" opacity="0.58"/><circle cx="35" cy="96" r="3.8" opacity="0.65"/><circle cx="67" cy="168" r="2.4" opacity="0.37"/><circle cx="54" cy="219" r="2.0" opacity="0.29"/><circle cx="60" cy="274" r="2.5" opacity="0.38"/><circle cx="54" cy="318" r="4.1" opacity="0.72"/><circle cx="59" cy="367" r="2.5" opacity="0.39"/><circle cx="58" cy="435" r="3.3" opacity="0.56"/><circle cx="63" cy="479" r="3.8" opacity="0.66"/><circle cx="53" cy="530" r="2.6" opacity="0.41"/><circle cx="56" cy="597" r="3.8" opacity="0.66"/><circle cx="40" cy="653" r="3.0" opacity="0.50"/><circle cx="73" cy="698" r="3.8" opacity="0.66"/><circle cx="46" cy="766" r="2.7" opacity="0.43"/><circle cx="80" cy="12" r="3.6" opacity="0.62"/><circle cx="117" cy="58" r="2.9" opacity="0.47"/><circle cx="88" cy="95" r="1.8" opacity="0.25"/><circle cx="110" cy="158" r="2.8" opacity="0.45"/><circle cx="93" cy="208" r="3.5" opacity="0.60"/><circle cx="105" cy="276" r="2.4" opacity="0.36"/><circle cx="80" cy="315" r="1.7" opacity="0.23"/><circle cx="126" cy="366" r="2.0" opacity="0.28"/><circle cx="84" cy="440" r="2.5" opacity="0.39"/><circle cx="113" cy="482" r="3.0" opacity="0.50"/><circle cx="105" cy="548" r="3.5" opacity="0.60"/><circle cx="108" cy="604" r="3.9" opacity="0.68"/><circle cx="93" cy="648" r="3.0" opacity="0.50"/><circle cx="127" cy="695" r="4.1" opacity="0.71"/><circle cx="102" cy="745" r="3.7" opacity="0.64"/><circle cx="140" cy="1" r="2.8" opacity="0.44"/><circle cx="160" cy="50" r="2.5" opacity="0.38"/><circle cx="134" cy="107" r="2.9" opacity="0.48"/><circle cx="171" cy="158" r="3.5" opacity="0.60"/><circle cx="126" cy="217" r="2.3" opacity="0.35"/><circle cx="169" cy="270" r="2.9" opacity="0.48"/><circle cx="126" cy="336" r="3.3" opacity="0.56"/><circle cx="162" cy="390" r="3.2" opacity="0.54"/><circle cx="131" cy="420" r="3.0" opacity="0.50"/><circle cx="161" cy="474" r="2.6" opacity="0.42"/><circle cx="146" cy="533" r="4.0" opacity="0.70"/><circle cx="167" cy="595" r="3.5" opacity="0.60"/><circle cx="151" cy="653" r="2.4" opacity="0.37"/><circle cx="161" cy="703" r="3.8" opacity="0.66"/><circle cx="144" cy="748" r="2.6" opacity="0.41"/><circle cx="181" cy="-9" r="3.7" opacity="0.64"/><circle cx="201" cy="59" r="1.8" opacity="0.25"/><circle cx="195" cy="118" r="2.8" opacity="0.45"/><circle cx="210" cy="168" r="3.8" opacity="0.65"/><circle cx="174" cy="219" r="2.6" opacity="0.40"/><circle cx="199" cy="269" r="3.8" opacity="0.66"/><circle cx="192" cy="319" r="4.0" opacity="0.70"/><circle cx="215" cy="383" r="3.0" opacity="0.49"/><circle cx="171" cy="433" r="2.9" opacity="0.47"/><circle cx="197" cy="491" r="4.1" opacity="0.71"/><circle cx="178" cy="545" r="4.0" opacity="0.70"/><circle cx="216" cy="583" r="2.1" opacity="0.30"/><circle cx="176" cy="659" r="3.7" opacity="0.63"/><circle cx="204" cy="705" r="2.7" opacity="0.42"/><circle cx="187" cy="755" r="3.2" opacity="0.52"/><circle cx="229" cy="-7" r="4.1" opacity="0.72"/><circle cx="261" cy="54" r="2.1" opacity="0.30"/><circle cx="231" cy="102" r="2.7" opacity="0.42"/><circle cx="264" cy="172" r="2.4" opacity="0.36"/><circle cx="224" cy="211" r="2.2" opacity="0.32"/><circle cx="245" cy="280" r="3.3" opacity="0.55"/><circle cx="219" cy="316" r="2.7" opacity="0.43"/><circle cx="250" cy="389" r="1.9" opacity="0.26"/><circle cx="219" cy="420" r="3.6" opacity="0.61"/><circle cx="255" cy="486" r="3.4" opacity="0.58"/><circle cx="224" cy="534" r="3.1" opacity="0.50"/><circle cx="266" cy="596" r="3.6" opacity="0.61"/><circle cx="224" cy="640" r="3.2" opacity="0.53"/><circle cx="252" cy="711" r="3.8" opacity="0.66"/><circle cx="229" cy="743" r="4.1" opacity="0.72"/><circle cx="279" cy="2" r="2.2" opacity="0.32"/><circle cx="306" cy="42" r="3.4" opacity="0.57"/><circle cx="278" cy="116" r="3.6" opacity="0.62"/><circle cx="304" cy="152" r="3.4" opacity="0.57"/><circle cx="288" cy="206" r="3.5" opacity="0.60"/><circle cx="304" cy="282" r="3.6" opacity="0.61"/><circle cx="270" cy="320" r="2.1" opacity="0.31"/><circle cx="305" cy="366" r="3.3" opacity="0.55"/><circle cx="278" cy="433" r="3.3" opacity="0.56"/><circle cx="294" cy="481" r="3.0" opacity="0.50"/><circle cx="283" cy="539" r="2.6" opacity="0.41"/><circle cx="300" cy="591" r="2.9" opacity="0.47"/><circle cx="270" cy="655" r="3.6" opacity="0.61"/><circle cx="292" cy="701" r="2.2" opacity="0.32"/><circle cx="278" cy="758" r="3.7" opacity="0.63"/><circle cx="313" cy="-9" r="2.7" opacity="0.43"/><circle cx="324" cy="119" r="3.4" opacity="0.57"/><circle cx="320" cy="219" r="1.8" opacity="0.25"/><circle cx="313" cy="323" r="4.1" opacity="0.71"/><circle cx="333" cy="381" r="2.4" opacity="0.38"/><circle cx="332" cy="440" r="4.0" opacity="0.70"/><circle cx="321" cy="545" r="2.4" opacity="0.36"/><circle cx="310" cy="654" r="3.3" opacity="0.55"/><circle cx="313" cy="754" r="1.8" opacity="0.24"/></g>
+
+            <!-- the one it settles on -->
+            <circle cx="126" cy="336" r="74" fill="url(#glowA)"/>
+            <circle cx="126" cy="336" r="6.5" fill="#F2F1F7"/>
+            <circle cx="126" cy="336" r="18" fill="none" stroke="#F2F1F7"
+                    stroke-width="1.3" opacity=".85"/>
+            <circle cx="126" cy="336" r="30" fill="none" stroke="#F2F1F7"
+                    stroke-width="1" opacity=".32"/>
+
+            <rect width="320" height="760" filter="url(#grainA)" opacity=".15"
+                  style="mix-blend-mode:overlay"/>
+          </svg>
+
+          <div class="card-body">
+            <h2 class="card-name">MAMA</h2>
+          </div>
+
+          <div class="card-foot">
+            <div class="card-desc">
+              <p><span class="card-role">Materials and manufacturing agent</span>Reasons across materials and manufacturing methods together - which no other tool does - to recommend the best route at concept design, while the choice is still cheap to change.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="card is-live" tabindex="0">
+          <!-- plate: metal building up on a mandrel, layer by layer -->
+          <svg class="card-plate" viewBox="0 0 320 760" preserveAspectRatio="xMidYMid slice"
+               aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="groundB" x1="0" y1="0" x2="0.3" y2="1">
+                <stop offset="0" stop-color="#2B2836"/><stop offset="1" stop-color="#141220"/>
+              </linearGradient>
+              <linearGradient id="coreB" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#6E6B80"/><stop offset="1" stop-color="#33303F"/>
+              </linearGradient>
+              <filter id="grainB">
+                <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="19"/>
+                <feColorMatrix type="saturate" values="0"/>
+              </filter>
+            </defs>
+
+            <rect width="320" height="760" fill="url(#groundB)"/>
+
+            <g transform="translate(0 -74)">
+
+            <!-- the anodes, either side of the bath -->
+            <rect x="6"   y="196" width="12" height="356" fill="#57546A"/>
+            <rect x="302" y="196" width="12" height="356" fill="#57546A"/>
+            <rect x="6"   y="196" width="12" height="8"   fill="#8B87A2"/>
+            <rect x="302" y="196" width="12" height="8"   fill="#8B87A2"/>
+
+            <!-- current tracking across to the mandrel -->
+            <g stroke="#9A97B0" stroke-width="1.1" stroke-dasharray="5 9" opacity=".42">
+              <path d="M20 252 H120"/><path d="M300 252 H200"/>
+              <path d="M20 316 H108"/><path d="M300 316 H212"/>
+              <path d="M20 380 H104"/><path d="M300 380 H216"/>
+              <path d="M20 444 H108"/><path d="M300 444 H212"/>
+              <path d="M20 508 H120"/><path d="M300 508 H200"/>
+            </g>
+
+            <!-- the deposit: each contour one more layer laid down -->
+            <g fill="none" stroke="#E8E6F2">
+              <rect x="28"  y="252" width="264" height="216" rx="108" opacity=".14" stroke-width="1.2"/>
+              <rect x="41"  y="265" width="238" height="190" rx="95"  opacity=".2"  stroke-width="1.2"/>
+              <rect x="54"  y="278" width="212" height="164" rx="82"  opacity=".28" stroke-width="1.4"/>
+              <rect x="67"  y="291" width="186" height="138" rx="69"  opacity=".38" stroke-width="1.4"/>
+              <rect x="80"  y="304" width="160" height="112" rx="56"  opacity=".5"  stroke-width="1.6"/>
+              <rect x="93"  y="317" width="134" height="86"  rx="43"  opacity=".64" stroke-width="1.6"/>
+              <rect x="106" y="330" width="108" height="60"  rx="30"  opacity=".8"  stroke-width="1.8"/>
+            </g>
+
+            <!-- the mandrel the metal is forming onto -->
+            <rect x="119" y="343" width="82" height="34" rx="17" fill="url(#coreB)"/>
+            <rect x="119" y="343" width="82" height="34" rx="17" fill="none"
+                  stroke="#F2F1F7" stroke-width="1.4" opacity=".85"/>
+
+            <!-- the wall thickness being called out -->
+            <g stroke="#F2F1F7" opacity=".55">
+              <path d="M160 343 V304" stroke-width="1"/>
+              <path d="M154 343 H166" stroke-width="1"/>
+              <path d="M154 304 H166" stroke-width="1"/>
+            </g>
+
+            </g>
+
+            <rect width="320" height="760" filter="url(#grainB)" opacity=".16"
+                  style="mix-blend-mode:overlay"/>
+          </svg>
+
+          <div class="card-body">
+            <h2 class="card-name">Electroformit</h2>
+          </div>
+
+          <div class="card-foot">
+            <div class="card-desc">
+              <p><span class="card-role">Domain expert agent</span>The customer-facing agent, white-labelled to a single manufacturing domain. It works with design engineers to develop feasible electroformed solutions.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" tabindex="0">
+          <!-- plate: a whole market, filtered band by band, down to one -->
+          <svg class="card-plate" viewBox="0 0 320 760" preserveAspectRatio="xMidYMid slice"
+               aria-hidden="true" focusable="false">
+            <defs>
+              <radialGradient id="groundC" cx="0.5" cy="0.56" r="0.9">
+                <stop offset="0" stop-color="#2C2939"/><stop offset="1" stop-color="#141220"/>
+              </radialGradient>
+              <radialGradient id="glowC" cx="0.5" cy="0.5" r="0.5">
+                <stop offset="0" stop-color="#EDECF4" stop-opacity=".5"/>
+                <stop offset="1" stop-color="#EDECF4" stop-opacity="0"/>
+              </radialGradient>
+              <filter id="grainC">
+                <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="43"/>
+                <feColorMatrix type="saturate" values="0"/>
+              </filter>
+            </defs>
+
+            <rect width="320" height="760" fill="url(#groundC)"/>
+
+            <!-- the walls of the filter -->
+            <g fill="none" stroke="#8F8CA4" stroke-width="1" opacity=".2">
+              <path d="M6 90 L118 424"/>
+              <path d="M314 90 L202 424"/>
+            </g>
+
+            <!-- the market, narrowing band by band -->
+            <g fill="#C6C3D6"><circle cx="4" cy="90" r="2.8" opacity="0.28"/><circle cx="27" cy="90" r="2.8" opacity="0.28"/><circle cx="28" cy="90" r="2.8" opacity="0.28"/><circle cx="47" cy="90" r="2.8" opacity="0.28"/><circle cx="56" cy="90" r="2.8" opacity="0.28"/><circle cx="69" cy="90" r="2.8" opacity="0.28"/><circle cx="84" cy="90" r="2.8" opacity="0.28"/><circle cx="90" cy="90" r="2.8" opacity="0.28"/><circle cx="104" cy="90" r="2.8" opacity="0.28"/><circle cx="119" cy="90" r="2.8" opacity="0.28"/><circle cx="136" cy="90" r="2.8" opacity="0.28"/><circle cx="146" cy="90" r="2.8" opacity="0.28"/><circle cx="150" cy="90" r="2.8" opacity="0.28"/><circle cx="172" cy="90" r="2.8" opacity="0.28"/><circle cx="182" cy="90" r="2.8" opacity="0.28"/><circle cx="189" cy="90" r="2.8" opacity="0.28"/><circle cx="208" cy="90" r="2.8" opacity="0.28"/><circle cx="213" cy="90" r="2.8" opacity="0.28"/><circle cx="228" cy="90" r="2.8" opacity="0.28"/><circle cx="236" cy="90" r="2.8" opacity="0.28"/><circle cx="253" cy="90" r="2.8" opacity="0.28"/><circle cx="263" cy="90" r="2.8" opacity="0.28"/><circle cx="276" cy="90" r="2.8" opacity="0.28"/><circle cx="285" cy="90" r="2.8" opacity="0.28"/><circle cx="293" cy="90" r="2.8" opacity="0.28"/><circle cx="308" cy="90" r="2.8" opacity="0.28"/><circle cx="45" cy="178" r="3.4" opacity="0.42"/><circle cx="67" cy="178" r="3.4" opacity="0.42"/><circle cx="79" cy="178" r="3.4" opacity="0.42"/><circle cx="93" cy="178" r="3.4" opacity="0.42"/><circle cx="105" cy="178" r="3.4" opacity="0.42"/><circle cx="127" cy="178" r="3.4" opacity="0.42"/><circle cx="141" cy="178" r="3.4" opacity="0.42"/><circle cx="153" cy="178" r="3.4" opacity="0.42"/><circle cx="168" cy="178" r="3.4" opacity="0.42"/><circle cx="182" cy="178" r="3.4" opacity="0.42"/><circle cx="191" cy="178" r="3.4" opacity="0.42"/><circle cx="213" cy="178" r="3.4" opacity="0.42"/><circle cx="228" cy="178" r="3.4" opacity="0.42"/><circle cx="240" cy="178" r="3.4" opacity="0.42"/><circle cx="261" cy="178" r="3.4" opacity="0.42"/><circle cx="269" cy="178" r="3.4" opacity="0.42"/><circle cx="79" cy="262" r="4.2" opacity="0.60"/><circle cx="98" cy="262" r="4.2" opacity="0.60"/><circle cx="121" cy="262" r="4.2" opacity="0.60"/><circle cx="139" cy="262" r="4.2" opacity="0.60"/><circle cx="166" cy="262" r="4.2" opacity="0.60"/><circle cx="179" cy="262" r="4.2" opacity="0.60"/><circle cx="198" cy="262" r="4.2" opacity="0.60"/><circle cx="217" cy="262" r="4.2" opacity="0.60"/><circle cx="236" cy="262" r="4.2" opacity="0.60"/><circle cx="118" cy="336" r="5.2" opacity="0.82"/><circle cx="146" cy="336" r="5.2" opacity="0.82"/><circle cx="170" cy="336" r="5.2" opacity="0.82"/><circle cx="204" cy="336" r="5.2" opacity="0.82"/></g>
+
+            <!-- the one it comes back with -->
+            <circle cx="160" cy="424" r="74" fill="url(#glowC)"/>
+            <circle cx="160" cy="424" r="8" fill="#F2F1F7"/>
+            <circle cx="160" cy="424" r="21" fill="none" stroke="#F2F1F7"
+                    stroke-width="1.3" opacity=".85"/>
+            <circle cx="160" cy="424" r="34" fill="none" stroke="#F2F1F7"
+                    stroke-width="1" opacity=".3"/>
+
+            <rect width="320" height="760" filter="url(#grainC)" opacity=".15"
+                  style="mix-blend-mode:overlay"/>
+          </svg>
+
+          <div class="card-body">
+            <h2 class="card-name">Prospexx</h2>
+          </div>
+
+          <div class="card-foot">
+            <div class="card-desc">
+              <p><span class="card-role">Market intelligence</span>Generates grounded market-intelligence reports from live, cited sources, and identifies the people worth approaching for the business-development team.</p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+  </div>
+</div>
+</body>
+</html>
