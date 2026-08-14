@@ -134,15 +134,18 @@ a{ color: inherit; text-decoration: none; }
   color: var(--plum);
 }
 
-.rail-mail{
-  font-size: clamp(10px, 0.7vw, 14px) !important;
-  text-transform: none !important;
-  letter-spacing: 0 !important;
+.rail-linkedin{
+  font-size: clamp(11px, 0.8vw, 17px);
+  font-weight: 600;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
   text-decoration: underline;
   text-underline-offset: 3px;
   text-decoration-thickness: 1px;
-  overflow-wrap: anywhere;
+  transition: opacity .18s ease;
 }
+
+.rail-linkedin:hover{ opacity: .58; }
 
 
 
@@ -506,7 +509,7 @@ a{ color: inherit; text-decoration: none; }
   .hero-rule{ width: 40px; height: 2px; }
   .hero-title br{ display: none; }
   .hero-lede{ font-size: 15px; }
-  .bar-strap, .bar-link, .rail-list a{ font-size: 12px; }
+  .bar-strap, .rail-linkedin{ font-size: 12px; }
 
   .cards{ overflow-x: auto; padding: 0 0 0 3px; }
 
@@ -560,7 +563,7 @@ a{ color: inherit; text-decoration: none; }
       <span class="rail-rule" aria-hidden="true"></span>
       <p class="rail-cue">Start a conversation</p>
       <p class="rail-mail-wrap">
-        <a class="rail-mail" href="mailto:hello@ravencor.com">hello@ravencor.com</a>
+        <a class="rail-linkedin" href="#">LinkedIn</a>
       </p>
     </div>
   </aside>
@@ -569,7 +572,6 @@ a{ color: inherit; text-decoration: none; }
 
     <header class="topbar">
       <p class="bar-strap">Agentic AI for advanced engineering</p>
-      <a class="bar-link" href="#">LinkedIn</a>
     </header>
 
     <section class="hero">
